@@ -5,18 +5,24 @@ import { execSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
 async function readJsonDir(dirPath) {
+  let entries = [];
   try {
-    const entries = await fs.readdir(dirPath);
-    const jsonFiles = entries.filter((f) => f.endsWith('.json')).sort();
-    const items = [];
-    for (const file of jsonFiles) {
-      const content = await fs.readFile(path.join(dirPath, file), 'utf8');
-      items.push(JSON.parse(content));
-    }
-    return items;
+    entries = await fs.readdir(dirPath);
   } catch {
     return [];
   }
+
+  const jsonFiles = entries.filter((f) => f.endsWith('.json')).sort();
+  const items = [];
+  for (const file of jsonFiles) {
+    try {
+      const content = await fs.readFile(path.join(dirPath, file), 'utf8');
+      items.push(JSON.parse(content));
+    } catch (err) {
+      console.warn(`Warning: Skipping unreadable JSON file ${path.join(dirPath, file)}: ${err.message}`);
+    }
+  }
+  return items;
 }
 
 export async function summarizeWorkspaceStatus(rootDir = process.cwd()) {

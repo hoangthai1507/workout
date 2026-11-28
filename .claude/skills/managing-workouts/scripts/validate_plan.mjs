@@ -5,6 +5,19 @@ import { pathToFileURL } from 'node:url';
 
 const ALLOWED_UNITS = new Set(['kg', 'lbs', 'bw']);
 
+function isValidCalendarDate(dateStr) {
+  if (typeof dateStr !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+    return false;
+  }
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return (
+    dt.getUTCFullYear() === y &&
+    dt.getUTCMonth() + 1 === m &&
+    dt.getUTCDate() === d
+  );
+}
+
 export function validatePlanObject(plan, filename = '') {
   const errors = [];
   if (!plan || typeof plan !== 'object' || Array.isArray(plan)) {
@@ -24,8 +37,8 @@ export function validatePlanObject(plan, filename = '') {
     }
   }
 
-  if (typeof plan.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(plan.date)) {
-    errors.push('Field "date" is required and must follow YYYY-MM-DD format.');
+  if (!isValidCalendarDate(plan.date)) {
+    errors.push('Field "date" is required and must be a valid calendar date in YYYY-MM-DD format.');
   }
 
   if (typeof plan.title !== 'string' || !plan.title.trim()) {
@@ -39,7 +52,12 @@ export function validatePlanObject(plan, filename = '') {
 
   const seenIds = new Set();
   plan.exercises.forEach((ex, index) => {
-    const label = `exercises[${index}]${ex?.name ? ` ("${ex.name}")` : ''}`;
+    if (!ex || typeof ex !== 'object' || Array.isArray(ex)) {
+      errors.push(`exercises[${index}]: must be an object.`);
+      return;
+    }
+
+    const label = `exercises[${index}]${ex.name ? ` ("${ex.name}")` : ''}`;
     if (!ex.id || typeof ex.id !== 'string' || !/^[a-z0-9-]+$/.test(ex.id)) {
       errors.push(`${label}: missing valid kebab-case "id" (e.g. "incline-dumbbell-bench-press").`);
     } else if (seenIds.has(ex.id)) {
@@ -70,9 +88,10 @@ export function validatePlanObject(plan, filename = '') {
       errors.push(`${label}: "target_weight" is required (e.g. "20-24", "60", or "Bodyweight").`);
     }
 
-    const unit = ex.unit ?? 'kg';
-    if (!ALLOWED_UNITS.has(unit)) {
-      errors.push(`${label}: "unit" must be one of "kg", "lbs", or "bw" (got "${unit}").`);
+    if (!ex.unit || !ALLOWED_UNITS.has(ex.unit)) {
+      errors.push(
+        `${label}: "unit" is required and must be one of "kg", "lbs", or "bw" (got "${ex.unit ?? ''}").`
+      );
     }
   });
 

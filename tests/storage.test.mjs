@@ -47,4 +47,19 @@ test('createWorkoutStorage saves and retrieves repo config, session drafts, and 
 
   storage.clearDraft('2026-11-29-push');
   assert.equal(storage.getDraft('2026-11-29-push'), null);
+
+  // Does not throw when storage quota is exceeded
+  const fullStorage = createWorkoutStorage({
+    getItem: () => null,
+    setItem: () => {
+      throw new Error('QuotaExceededError');
+    },
+    removeItem: () => {
+      throw new Error('SecurityError');
+    },
+  });
+  assert.doesNotThrow(() => {
+    fullStorage.saveDraft('2026-11-29-push', { plan_id: '2026-11-29-push' });
+    fullStorage.clearConfig();
+  });
 });

@@ -15,7 +15,19 @@ export function createWorkoutStorage(backend = globalThis.localStorage) {
   }
 
   function writeJson(key, value) {
-    backend?.setItem(key, JSON.stringify(value));
+    try {
+      backend?.setItem(key, JSON.stringify(value));
+    } catch {
+      // Gracefully ignore QuotaExceededError / Safari Private Mode restrictions
+    }
+  }
+
+  function removeKey(key) {
+    try {
+      backend?.removeItem(key);
+    } catch {
+      // Ignore storage access restrictions
+    }
   }
 
   return {
@@ -40,7 +52,7 @@ export function createWorkoutStorage(backend = globalThis.localStorage) {
     },
 
     clearConfig() {
-      backend?.removeItem(KEYS.CONFIG);
+      removeKey(KEYS.CONFIG);
     },
 
     getDraft(planId) {
@@ -54,7 +66,7 @@ export function createWorkoutStorage(backend = globalThis.localStorage) {
     },
 
     clearDraft(planId) {
-      backend?.removeItem(`${KEYS.DRAFT_PREFIX}${planId}`);
+      removeKey(`${KEYS.DRAFT_PREFIX}${planId}`);
     },
 
     saveCachedPlans(plans, loggedIds = [], cachedAt = new Date().toISOString()) {

@@ -89,6 +89,65 @@ export function createSessionDraft(rawPlan, existingLog = null, todayDateStr = '
   };
 }
 
+export function reconcileDraftWithPlan(rawPlan, existingDraft, todayDateStr = '') {
+  if (!existingDraft || typeof existingDraft !== 'object') {
+    return createSessionDraft(rawPlan, null, todayDateStr);
+  }
+
+  const plan = normalizePlan(rawPlan);
+  const existingMap = new Map(
+    (existingDraft.exercises || []).map((ex) => [ex.id, ex])
+  );
+  const hasAnyDoneSet = (existingDraft.exercises || []).some((ex) =>
+    (ex.sets || []).some((s) => s.done)
+  );
+  const performedDate =
+    !hasAnyDoneSet && !existingDraft.synced && todayDateStr
+      ? todayDateStr
+      : existingDraft.performed_date || todayDateStr || plan.date;
+
+  return {
+    ...existingDraft,
+    plan_id: plan.id,
+    planned_date: plan.date,
+    performed_date: performedDate,
+    exercises: plan.exercises.map((ex) => {
+      const prev = existingMap.get(ex.id);
+      if (prev && Array.isArray(prev.sets) && prev.sets.length > 0) {
+        return {
+          id: ex.id,
+          guideOpen: Boolean(prev.guideOpen),
+          noteOpen: Boolean(prev.noteOpen || String(prev.user_note || '').trim()),
+          user_note: String(prev.user_note || ''),
+          sets: prev.sets.map((s, idx) => ({
+            set: idx + 1,
+            weight: String(s.weight ?? ''),
+            reps: String(s.reps ?? ''),
+            done: Boolean(s.done),
+            weightTouched: Boolean(s.weightTouched),
+          })),
+        };
+      }
+
+      const defaultWeight = extractSuggestedValue(ex.target_weight);
+      const defaultReps = extractSuggestedValue(ex.target_reps);
+      return {
+        id: ex.id,
+        guideOpen: false,
+        noteOpen: false,
+        user_note: '',
+        sets: Array.from({ length: ex.target_sets }, (_, i) => ({
+          set: i + 1,
+          weight: defaultWeight,
+          reps: defaultReps,
+          done: false,
+          weightTouched: false,
+        })),
+      };
+    }),
+  };
+}
+
 function mapExercise(draft, exerciseId, updater) {
   return {
     ...draft,

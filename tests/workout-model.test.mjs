@@ -4,6 +4,7 @@ import {
   extractSuggestedValue,
   formatTargetSummary,
   createSessionDraft,
+  reconcileDraftWithPlan,
   toggleGuidePanel,
   toggleNotePanel,
   updateSetWeight,
@@ -147,4 +148,34 @@ test('selectDefaultPlanId prioritizes today, then earliest unlogged, then latest
     ),
     '2026-12-01-legs'
   );
+});
+
+test('reconcileDraftWithPlan preserves logged exercises, adds new exercises, and updates performed_date when unstarted', () => {
+  // User peeked on Nov 29 (no sets done yet)
+  let peekedDraft = createSessionDraft(samplePlan, null, '2026-11-29');
+  peekedDraft = toggleGuidePanel(peekedDraft, 'incline-db-press');
+
+  // Agent adds a 3rd exercise and user opens it on Nov 30 to actually lift
+  const updatedPlan = {
+    ...samplePlan,
+    exercises: [
+      ...samplePlan.exercises,
+      {
+        id: 'lateral-raise',
+        name: 'Lateral Raise',
+        target_sets: 3,
+        target_reps: '12-15',
+        target_weight: '8-10',
+        unit: 'kg',
+        guide_note: '',
+      },
+    ],
+  };
+
+  const reconciled = reconcileDraftWithPlan(updatedPlan, peekedDraft, '2026-11-30');
+  assert.equal(reconciled.performed_date, '2026-11-30');
+  assert.equal(reconciled.exercises.length, 3);
+  assert.equal(reconciled.exercises[0].guideOpen, true);
+  assert.equal(reconciled.exercises[2].id, 'lateral-raise');
+  assert.equal(reconciled.exercises[2].sets.length, 3);
 });

@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light dark;
   --bg-canvas: #FAF9F5;
   --bg-surface: #FFFFFF;
   --bg-subtle: #F2F0E8;
@@ -142,7 +143,7 @@ body {
 
 .banner-action-btn {
   flex-shrink: 0;
-  min-height: 36px;
+  min-height: 44px;
   padding: 6px 12px;
   border-radius: var(--radius-sm);
   border: none;
@@ -248,6 +249,7 @@ body {
   font-weight: 500;
   color: var(--accent-clay);
   font-variant-numeric: tabular-nums;
+  text-wrap: pretty;
 }
 
 .copy-btn {
@@ -282,7 +284,7 @@ body {
 }
 
 .pill-toggle {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 13px;
   display: inline-flex;
   align-items: center;
@@ -391,7 +393,7 @@ body {
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--bg-canvas);
-  color: var(--ink-muted);
+  color: color-mix(in srgb, var(--ink-muted) 45%, transparent);
   font-size: 17px;
   font-weight: 700;
   cursor: pointer;
@@ -410,7 +412,7 @@ body {
 }
 
 .mini-btn {
-  min-height: 38px;
+  min-height: 44px;
   padding: 0 12px;
   border-radius: var(--radius-sm);
   border: 1px dashed var(--border-strong);
@@ -577,7 +579,7 @@ body {
 
 .ghost-btn {
   flex: 1;
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);

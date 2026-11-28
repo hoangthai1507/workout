@@ -2,6 +2,7 @@ import {
   formatTargetSummary,
   normalizePlan,
   createSessionDraft,
+  reconcileDraftWithPlan,
   toggleGuidePanel,
   toggleNotePanel,
   updateSetWeight,
@@ -328,6 +329,7 @@ function renderWorkoutScreen() {
       const guideBtn = document.createElement('button');
       guideBtn.type = 'button';
       guideBtn.className = `pill-toggle${draftEx.guideOpen ? ' active' : ''}`;
+      guideBtn.setAttribute('aria-expanded', String(draftEx.guideOpen));
       guideBtn.textContent = draftEx.guideOpen ? '📖 Ẩn hướng dẫn' : '📖 Hướng dẫn';
 
       guidePanel = document.createElement('div');
@@ -339,6 +341,7 @@ function renderWorkoutScreen() {
         const updatedEx = appState.currentDraft.exercises.find((e) => e.id === planEx.id);
         guidePanel.classList.toggle('open', updatedEx.guideOpen);
         guideBtn.classList.toggle('active', updatedEx.guideOpen);
+        guideBtn.setAttribute('aria-expanded', String(updatedEx.guideOpen));
         guideBtn.textContent = updatedEx.guideOpen ? '📖 Ẩn hướng dẫn' : '📖 Hướng dẫn';
         persistCurrentDraft();
       });
@@ -350,6 +353,7 @@ function renderWorkoutScreen() {
     noteBtn.type = 'button';
     const hasNoteText = Boolean(draftEx.user_note.trim());
     noteBtn.className = `pill-toggle${draftEx.noteOpen ? ' active' : ''}`;
+    noteBtn.setAttribute('aria-expanded', String(draftEx.noteOpen));
     noteBtn.textContent = hasNoteText ? '✏️ Ghi chú •' : '✏️ Ghi chú';
 
     const notePanel = document.createElement('div');
@@ -366,6 +370,7 @@ function renderWorkoutScreen() {
       const updatedEx = appState.currentDraft.exercises.find((e) => e.id === planEx.id);
       notePanel.classList.toggle('open', updatedEx.noteOpen);
       noteBtn.classList.toggle('active', updatedEx.noteOpen);
+      noteBtn.setAttribute('aria-expanded', String(updatedEx.noteOpen));
       persistCurrentDraft();
       if (updatedEx.noteOpen) {
         noteTextarea.focus();
@@ -394,15 +399,16 @@ function renderWorkoutScreen() {
     const setsTable = document.createElement('div');
     setsTable.className = 'sets-table';
 
-    const unitLabel = planEx.unit === 'bw' ? 'TẠ THÊM' : `MỨC TẠ (${planEx.unit})`;
+    const isBodyweight =
+      planEx.unit === 'bw' || /^bodyweight$/i.test(planEx.target_weight);
+    const unitLabel = isBodyweight ? 'TẠ THÊM' : `MỨC TẠ (${planEx.unit})`;
     const head = document.createElement('div');
     head.className = 'sets-head';
-    head.innerHTML = `
-      <div>SET</div>
-      <div>${unitLabel}</div>
-      <div>SỐ REP</div>
-      <div>XONG</div>
-    `;
+    for (const colText of ['SET', unitLabel, 'SỐ REP', 'XONG']) {
+      const col = document.createElement('div');
+      col.textContent = colText;
+      head.appendChild(col);
+    }
     setsTable.appendChild(head);
 
     draftEx.sets.forEach((setObj, setIdx) => {
@@ -417,7 +423,7 @@ function renderWorkoutScreen() {
       weightInput.type = 'text';
       weightInput.inputMode = 'decimal';
       weightInput.className = 'num-input weight-input';
-      weightInput.placeholder = planEx.unit === 'bw' ? 'BW' : planEx.target_weight;
+      weightInput.placeholder = isBodyweight ? 'BW' : planEx.target_weight;
       weightInput.value = setObj.weight;
       weightInput.setAttribute('aria-label', `${planEx.name} hiệp ${setIdx + 1} mức tạ`);
       weightInput.addEventListener('focus', () => weightInput.select());
@@ -528,9 +534,10 @@ async function selectPlan(planId) {
     return;
   }
 
+  const todayDateStr = getLocalTodayDateStr();
   const localDraft = storage.getDraft(planId);
   if (localDraft) {
-    appState.currentDraft = localDraft;
+    appState.currentDraft = reconcileDraftWithPlan(plan, localDraft, todayDateStr);
     renderWorkoutScreen();
     return;
   }
@@ -544,13 +551,10 @@ async function selectPlan(planId) {
     } catch {
       existingRemoteLog = null;
     }
+    if (appState.currentPlanId !== planId) return;
   }
 
-  appState.currentDraft = createSessionDraft(
-    plan,
-    existingRemoteLog,
-    getLocalTodayDateStr()
-  );
+  appState.currentDraft = createSessionDraft(plan, existingRemoteLog, todayDateStr);
   renderWorkoutScreen();
 }
 

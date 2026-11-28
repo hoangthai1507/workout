@@ -1,4 +1,4 @@
-const CACHE_NAME = 'workout-note-shell-v1';
+const CACHE_NAME = 'workout-note-shell-v2';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -34,19 +34,19 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-  if (event.request.method !== 'GET' || url.hostname === 'api.github.com') {
+  if (event.request.method !== 'GET' || url.origin !== self.location.origin) {
     return;
   }
 
   event.respondWith(
     fetch(event.request)
       .then((response) => {
-        if (response.ok && url.origin === self.location.origin) {
+        if (response.ok) {
           const cloned = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, cloned));
         }
         return response;
       })
-      .catch(() => caches.match(event.request))
+      .catch(async () => (await caches.match(event.request)) || Response.error())
   );
 });

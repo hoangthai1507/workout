@@ -61,9 +61,18 @@ export function createGitHubClient({
     return response;
   }
 
+  function encodeRepoPath(repoPath) {
+    return String(repoPath)
+      .split('/')
+      .filter(Boolean)
+      .map((segment) => encodeURIComponent(segment))
+      .join('/');
+  }
+
   async function getFileRecord(repoPath) {
+    const safePath = encodeRepoPath(repoPath);
     const res = await request(
-      `/contents/${repoPath}?ref=${encodeURIComponent(branch)}`
+      `/contents/${safePath}?ref=${encodeURIComponent(branch)}`
     );
     if (res.status === 404) return null;
     if (!res.ok) {
@@ -111,16 +120,25 @@ export function createGitHubClient({
             ? await logsRes.json()
             : [];
 
-      const jsonPlanFiles = (Array.isArray(planEntries) ? planEntries : []).filter((item) =>
-        item.name?.endsWith('.json')
-      );
+      // Fetch up to the 30 most recent plan files to avoid GitHub secondary rate limits
+      const MAX_RECENT_PLANS = 30;
+      const jsonPlanFiles = (Array.isArray(planEntries) ? planEntries : [])
+        .filter((item) => item.name?.endsWith('.json'))
+        .sort((a, b) => b.name.localeCompare(a.name))
+        .slice(0, MAX_RECENT_PLANS);
 
-      const plans = await Promise.all(
+      const loadedPlans = await Promise.all(
         jsonPlanFiles.map(async (item) => {
-          const record = await getFileRecord(item.path);
-          return JSON.parse(decodeUtf8Base64(record.content));
+          try {
+            const record = await getFileRecord(item.path);
+            if (!record?.content) return null;
+            return JSON.parse(decodeUtf8Base64(record.content));
+          } catch {
+            return null;
+          }
         })
       );
+      const plans = loadedPlans.filter(Boolean);
 
       const loggedIds = new Set(
         (Array.isArray(logEntries) ? logEntries : [])

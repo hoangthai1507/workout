@@ -29,14 +29,15 @@ test('validatePlanObject passes valid plan and returns actionable errors on inva
 
   const broken = {
     id: 'wrong-id',
-    date: '29-11-2026',
+    date: '2026-02-31',
     title: '',
-    exercises: [{ name: 'Bench Press', target_sets: 0 }],
+    exercises: [null, { id: 'bench', name: 'Bench Press', target_sets: 4, target_reps: '8', target_weight: '60' }],
   };
   const errors = validatePlanObject(broken, '2026-11-29-upper-a.json');
   assert.ok(errors.some((e) => e.includes('must match filename')));
-  assert.ok(errors.some((e) => e.includes('YYYY-MM-DD')));
-  assert.ok(errors.some((e) => e.includes('target_weight')));
+  assert.ok(errors.some((e) => e.includes('valid calendar date')));
+  assert.ok(errors.some((e) => e.includes('must be an object')));
+  assert.ok(errors.some((e) => e.includes('"unit" is required')));
 });
 
 test('summarizeWorkspaceStatus lists unlogged plans and recent completed logs', async () => {
