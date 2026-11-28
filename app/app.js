@@ -669,7 +669,7 @@ async function handleSaveWorkout() {
 
 function openSettingsModal() {
   const cfg = storage.getConfig();
-  els.repoInput.value = cfg ? `${cfg.owner}/${cfg.repo}` : '';
+  els.repoInput.value = cfg ? `${cfg.owner}/${cfg.repo}` : 'hoangthai1507/workout';
   els.branchInput.value = cfg?.branch || 'main';
   els.tokenInput.value = cfg?.token || '';
   els.settingsError.hidden = true;
