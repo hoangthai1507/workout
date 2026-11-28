@@ -4,6 +4,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { validatePlanObject } from '../.claude/skills/managing-workouts/scripts/validate_plan.mjs';
+import { ensureGitHookInstalled } from './check-immutable-history.mjs';
 
 function slugify(text, fallback = 'item') {
   const s = String(text || '')
@@ -151,10 +152,19 @@ export async function buildCoachBriefing(rootDir = process.cwd(), { limit = 5, s
 }
 
 export async function normalizeAndValidatePlanFile(filePath) {
+  const fileStem = path.basename(filePath, '.json');
+  const siblingLogsPath = path.resolve(path.dirname(filePath), '..', 'logs', `${fileStem}.json`);
+  try {
+    await fs.access(siblingLogsPath);
+    throw new Error(
+      `IMMUTABLE: Buổi tập "${fileStem}" đã hoàn thành và đã có dữ liệu tại logs/${fileStem}.json. Dữ liệu đã tập chỉ dùng để xem phân tích — không Agent nào được phép sửa hoặc xóa! Hãy tạo file lịch mới cho ngày tiếp theo.`
+    );
+  } catch (err) {
+    if (err.message.startsWith('IMMUTABLE:')) throw err;
+  }
+
   const raw = await fs.readFile(filePath, 'utf8');
   const parsed = JSON.parse(raw);
-
-  const fileStem = path.basename(filePath, '.json');
   const datePrefixMatch = fileStem.match(/^(\d{4}-\d{2}-\d{2})/);
 
   const usedExIds = new Set();
@@ -215,6 +225,7 @@ export async function normalizeAndValidatePlanFile(filePath) {
 async function runCli() {
   const [, , subcommand, ...args] = process.argv;
   const rootDir = process.cwd();
+  await ensureGitHookInstalled(rootDir);
 
   if (!subcommand || subcommand === 'brief') {
     const allFlag = args.includes('--all');

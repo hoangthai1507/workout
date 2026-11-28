@@ -31,3 +31,6 @@ Coach Progress:
 3. **Giao bài lên iPhone:**
    - Chạy `node scripts/coach.mjs publish plans/YYYY-MM-DD-<ten-buoi>.json` (có thể truyền nhiều file cùng lúc nếu lên lịch cả tuần).
    - Script tự động bổ sung `id`, `date`, `unit`, kiểm tra lỗi và `git push` cả `plans/` lẫn `context/` lên GitHub.
+
+## Nguyên tắc Bất Biến Dữ Liệu Lịch Sử
+- Toàn bộ file trong `logs/*.json` và mọi file `plans/<id>.json` đã có kết quả tương ứng trong `logs/` là **dữ liệu lịch sử bất biến (Immutable Read-Only)** — chỉ đọc để phân tích, không bao giờ sửa hoặc xóa (đã được chặn cứng tự động bởi `coach.mjs` và Git `pre-commit` hook).

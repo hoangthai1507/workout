@@ -40,6 +40,8 @@ node scripts/coach.mjs publish plans/YYYY-MM-DD-<ten-buoi>.json
 ```
 Lệnh này tự điền các trường kỹ thuật (`id`, `date`, `unit`), kiểm tra nghiêm ngặt cấu trúc, tự commit kèm `context/` và `git push` thẳng lên iPhone. (Nếu báo lỗi trường nào, chỉ cần sửa lại và chạy lại lệnh này).
 
-## Ranh giới an toàn
-- **KHÔNG BAO GIỜ** sửa hoặc xóa file trong `logs/` (đây là nhật ký thực tế từ iPhone gửi về) hoặc `app/` (mã giao diện web).
+## Ranh giới Bất Biến (Khóa Cứng Kỹ Thuật)
+- **DỮ LIỆU ĐÃ TẬP LÀ BẤT BIẾN (READ-ONLY 100%):** Một khi buổi tập đã hoàn thành và đẩy lên từ iPhone (đã có `logs/<id>.json`), cả `logs/<id>.json` lẫn file lịch gốc `plans/<id>.json` của ngày hôm đó trở thành dữ liệu lịch sử cố định **chỉ dùng để xem và phân tích**.
+- **TUYỆT ĐỐI KHÔNG** Agent nào được quyền sửa, ghi đè hoặc xóa bất kỳ file nào trong `logs/` hay các buổi đã tập xong trong `plans/` (hệ thống đã khóa cứng bằng Git `pre-commit` hook và `coach.mjs` — mọi thao tác sửa/xóa sẽ bị chặn tự động). Muốn điều chỉnh giáo án, luôn tạo file mới cho ngày tiếp theo.
+- Không chỉnh sửa thư mục `app/` khi làm nhiệm vụ huấn luyện.
 - Hướng dẫn chuyên sâu hơn nằm tại [.claude/skills/managing-workouts/SKILL.md](.claude/skills/managing-workouts/SKILL.md).

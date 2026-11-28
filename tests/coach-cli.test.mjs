@@ -7,6 +7,7 @@ import {
   buildCoachBriefing,
   normalizeAndValidatePlanFile,
 } from '../scripts/coach.mjs';
+import { findImmutableViolations } from '../scripts/check-immutable-history.mjs';
 
 test('normalizeAndValidatePlanFile auto-fills plumbing fields (id, exercise ids, unit) so Coach Agent only writes coaching fields', async () => {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'coach-publish-'));
@@ -103,4 +104,54 @@ test('buildCoachBriefing produces a single compact digest with profile, program,
   assert.ok(report.includes('24kg×9'));
   assert.ok(report.includes('24kg êm vai'));
   assert.ok(report.includes('Đẩy khỏe, ngủ đủ giấc'));
+});
+
+test('immutability guard blocks modifying/deleting any logs/*.json or completed plans/*.json', async () => {
+  const loggedIds = new Set(['2026-11-29-upper-a']);
+
+  // Allowed: new plan or editing an unlogged plan, plus context updates
+  assert.deepEqual(
+    findImmutableViolations(
+      [
+        { status: 'A', path: 'plans/2026-12-02-lower-a.json' },
+        { status: 'M', path: 'plans/2026-12-01-unlogged.json' },
+        { status: 'M', path: 'context/profile.md' },
+      ],
+      loggedIds
+    ),
+    []
+  );
+
+  // Blocked: modifying or deleting logs/*.json, or modifying/deleting an already-logged plan
+  const violations = findImmutableViolations(
+    [
+      { status: 'D', path: 'logs/2026-11-29-upper-a.json' },
+      { status: 'M', path: 'logs/2026-11-29-upper-a.json' },
+      { status: 'M', path: 'plans/2026-11-29-upper-a.json' },
+    ],
+    loggedIds
+  );
+  assert.equal(violations.length, 3);
+
+  // Also blocked inside normalizeAndValidatePlanFile when logs/<id>.json exists
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'coach-immutable-'));
+  await fs.mkdir(path.join(tmpDir, 'plans'), { recursive: true });
+  await fs.mkdir(path.join(tmpDir, 'logs'), { recursive: true });
+  const completedPlanPath = path.join(tmpDir, 'plans/2026-11-29-upper-a.json');
+  await fs.writeFile(
+    completedPlanPath,
+    JSON.stringify({
+      title: 'Upper A',
+      exercises: [{ name: 'Bench Press', target_sets: 3, target_reps: '8', target_weight: '60' }],
+    })
+  );
+  await fs.writeFile(
+    path.join(tmpDir, 'logs/2026-11-29-upper-a.json'),
+    JSON.stringify({ plan_id: '2026-11-29-upper-a', status: 'completed' })
+  );
+
+  await assert.rejects(
+    () => normalizeAndValidatePlanFile(completedPlanPath),
+    (err) => err.message.includes('IMMUTABLE')
+  );
 });
