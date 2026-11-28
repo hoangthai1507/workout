@@ -8,6 +8,18 @@ export class GitHubSyncError extends Error {
   }
 }
 
+export function parseRepoInput(rawInput) {
+  const cleaned = String(rawInput || '')
+    .trim()
+    .replace(/^https?:\/\/github\.com\//i, '')
+    .replace(/\.git\/?$/i, '')
+    .replace(/^\/+|\/+$/g, '');
+
+  const parts = cleaned.split('/').filter(Boolean);
+  if (parts.length < 2) return null;
+  return { owner: parts[0], repo: parts[1] };
+}
+
 export function createGitHubClient({
   owner,
   repo,

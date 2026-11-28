@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Workout Note" />
+  <meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
+  <title>Workout Note</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="picker-row">
+        <select id="sessionSelect" class="session-select" aria-label="Chọn buổi tập"></select>
+        <button id="refreshBtn" type="button" class="icon-btn" aria-label="Làm mới lịch tập" title="Tải lại từ GitHub">
+          ↻
+        </button>
+        <button id="settingsBtn" type="button" class="icon-btn" aria-label="Cài đặt kết nối GitHub" title="Cài đặt GitHub">
+          ⚙
+        </button>
+      </div>
+    </header>
+
+    <div id="connectionBanner" class="connection-banner" hidden>
+      <span id="connectionBannerText"></span>
+      <button id="bannerConnectBtn" type="button" class="banner-action-btn">Kết nối GitHub</button>
+    </div>
+
+    <main class="main-content">
+      <section id="sessionHero" class="session-hero">
+        <div class="session-eyebrow">
+          <span id="sessionDateBadge" class="date-badge"></span>
+          <span id="sessionProgressBadge" class="progress-badge"></span>
+        </div>
+        <h1 id="sessionTitle" class="session-title">Đang tải lịch tập…</h1>
+        <div id="coachNoteBox" class="coach-note" hidden></div>
+      </section>
+
+      <section id="exerciseList" class="exercise-list" aria-label="Danh sách bài tập"></section>
+
+      <section id="sessionFooter" class="session-footer">
+        <label for="sessionNoteInput" class="footer-label">Ghi chú tổng kết buổi tập</label>
+        <textarea
+          id="sessionNoteInput"
+          class="note-textarea"
+          rows="3"
+          placeholder="Ghi cảm nhận chung cuối buổi cho Agent (thể lực, giấc ngủ, độ nặng, khớp cơ)..."
+        ></textarea>
+
+        <div class="save-area">
+          <p id="draftStatusText" class="draft-status">Tự động lưu nháp trên máy</p>
+          <button id="saveSessionBtn" type="button" class="primary-save-btn">
+            Lưu buổi tập lên GitHub
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="settingsModal" class="settings-modal">
+    <form id="settingsForm" method="dialog" class="modal-card">
+      <div class="modal-header">
+        <h2>Kết nối Kho Dữ Liệu GitHub</h2>
+        <button id="closeSettingsBtn" type="button" class="icon-btn" aria-label="Đóng">✕</button>
+      </div>
+
+      <p class="modal-desc">
+        Thông tin kết nối chỉ lưu riêng trong bộ nhớ trình duyệt trên chiếc điện thoại này.
+      </p>
+
+      <div class="field-group">
+        <label for="repoInput">Kho GitHub (`owner/repo` hoặc dán URL)</label>
+        <input
+          id="repoInput"
+          type="text"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          placeholder="VD: thai/workout"
+          required
+        />
+      </div>
+
+      <div class="field-group">
+        <label for="branchInput">Nhánh (Branch)</label>
+        <input
+          id="branchInput"
+          type="text"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          value="main"
+        />
+      </div>
+
+      <div class="field-group">
+        <label for="tokenInput">GitHub Personal Access Token</label>
+        <input
+          id="tokenInput"
+          type="password"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="github_pat_..."
+          required
+        />
+        <small class="field-hint">
+          Cấp quyền Fine-grained Token: <strong>Contents → Read and write</strong> cho riêng kho `workout`.
+        </small>
+      </div>
+
+      <p id="settingsError" class="settings-error" hidden></p>
+
+      <div class="modal-actions">
+        <button id="saveSettingsBtn" type="submit" class="primary-save-btn">
+          Kiểm tra &amp; Lưu kết nối
+        </button>
+        <div class="secondary-actions">
+          <button id="exportJsonBtn" type="button" class="ghost-btn">
+            Tải file JSON buổi này
+          </button>
+          <button id="clearSettingsBtn" type="button" class="ghost-btn danger">
+            Xóa kết nối
+          </button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,7 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createGitHubClient, GitHubSyncError } from '../app/core/github-client.js';
+import {
+  createGitHubClient,
+  GitHubSyncError,
+  parseRepoInput,
+} from '../app/core/github-client.js';
 import { encodeUtf8Base64, decodeUtf8Base64 } from '../app/core/utf8-base64.js';
+
+test('parseRepoInput accepts owner/repo and full GitHub URLs', () => {
+  assert.deepEqual(parseRepoInput('thai/workout'), { owner: 'thai', repo: 'workout' });
+  assert.deepEqual(parseRepoInput('https://github.com/thai/workout.git/'), {
+    owner: 'thai',
+    repo: 'workout',
+  });
+  assert.equal(parseRepoInput('invalid-single-word'), null);
+});
 
 test('fetchPlansAndLogsIndex loads UTF-8 plans and handles missing logs folder cleanly', async () => {
   const samplePlan = {
