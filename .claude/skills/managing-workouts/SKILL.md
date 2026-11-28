@@ -1,57 +1,33 @@
 ---
 name: managing-workouts
-description: Analyzes completed gym workout logs, tracks progressive overload, updates trainee context, and generates validated workout plan JSON files synced to GitHub. Use when planning workouts, reviewing gym performance, adjusting training programs, or checking uncompleted sessions in this repository.
+description: Analyzes completed gym workout logs, tracks progressive overload, updates trainee context, and publishes validated workout plan JSON files to the trainee's iPhone via GitHub. Use when planning workouts, reviewing gym performance, or adjusting training programs in this repository.
 ---
 
-# Managing Workouts
+# Managing Workouts (Zero-Friction Coach Workflow)
 
-## Workflow Checklist
+Mọi thao tác kỹ thuật (kéo Git, gom file lịch sử, tạo mã `id`, kiểm tra schema, commit & push) đều do `scripts/coach.mjs` đảm nhiệm để bạn dành trọn tài nguyên suy luận cho chuyên môn huấn luyện.
 
-Sao chép checklist này vào phản hồi để theo dõi tiến độ khi phân tích hoặc lên lịch buổi tập:
+## Checklist 3 Bước
 
 ```
-Workout Planning Progress:
-- [ ] Step 1: Đồng bộ & xem trạng thái (`node .claude/skills/managing-workouts/scripts/status.mjs`)
-- [ ] Step 2: Đọc `context/profile.md`, `context/program.md` và các file mới nhất trong `logs/`
-- [ ] Step 3: Phân tích tải tập & thống nhất buổi tập với người dùng
-- [ ] Step 4: Tạo file `plans/YYYY-MM-DD-<slug>.json` theo chuẩn tại `reference/schemas.md`
-- [ ] Step 5: Kiểm tra vòng lặp (`node .claude/skills/managing-workouts/scripts/validate_plan.mjs plans/<id>.json`)
-- [ ] Step 6: Commit & `git push` để đồng bộ ra điện thoại
+Coach Progress:
+- [ ] 1. Chạy `node scripts/coach.mjs brief` để lấy hồ sơ + kết quả tập mới nhất từ iPhone
+- [ ] 2. Phân tích tải tập, trao đổi với người tập & ghi file `plans/YYYY-MM-DD-<ten-buoi>.json`
+- [ ] 3. Chạy `node scripts/coach.mjs publish plans/YYYY-MM-DD-<ten-buoi>.json` để đẩy lên iPhone
 ```
 
-## Step-by-Step Instructions
+## Hướng dẫn Huấn luyện
 
-### Step 1: Đồng bộ & kiểm tra trạng thái
-Chạy trực tiếp script tiện ích (không cần mở đọc mã nguồn script):
-```bash
-node .claude/skills/managing-workouts/scripts/status.mjs
-```
-Script này tự chạy `git pull --rebase --autostash` (khi kho đã gắn remote) và in danh sách các buổi tập trong `plans/` chưa tập cùng 5 buổi hoàn thành gần nhất trong `logs/`.
+1. **Nhận thông tin đầu buổi:**
+   - Chạy `node scripts/coach.mjs brief` (thêm `--limit 10` hoặc `--all` nếu muốn xem toàn bộ lịch sử xa hơn).
+   - Chú ý đối chiếu `Mục tiêu` vs `Thực tế` từng bài, các hiệp bị bỏ qua và đặc biệt là `Ghi chú bài` / `Ghi chú tổng buổi` để nhận diện mỏi khớp, thiếu ngủ hay dư sức.
+   - Khi người tập cập nhật mục tiêu, lịch bận hoặc chấn thương mới: sửa trực tiếp `context/profile.md` hoặc `context/program.md`.
 
-### Step 2: Đọc ngữ cảnh & phản hồi cơ thể
-1. Đọc `context/profile.md` (thể trạng, mục tiêu, giới hạn chấn thương, thiết bị) và `context/program.md` (cấu trúc lịch tập hiện tại).
-2. Đọc chi tiết các file gần nhất trong `logs/`, chú ý kỹ:
-   - Mức tạ & số rep thực tế ở từng hiệp (`sets`) so với `target`.
-   - `user_note` (ghi chú riêng từng bài) và `session_note` (cảm nhận tổng buổi tập).
-3. Nếu người tập thông báo thay đổi mục tiêu, lịch sinh hoạt hoặc đau mỏi khớp mới, cập nhật ngay vào `context/profile.md` hoặc `context/program.md`.
+2. **Soạn bài tập (`plans/YYYY-MM-DD-<ten-buoi>.json`):**
+   - Đặt tên file bắt đầu bằng ngày dự kiến tập `YYYY-MM-DD-<slug>.json` (ví dụ `plans/2026-12-01-push.json`).
+   - Bạn chỉ cần viết các trường chuyên môn: `title`, `coach_note`, và mảng `exercises` gồm `name` (tiếng Anh chuẩn để bấm Copy tìm YouTube), `target_sets` (số hiệp), `target_reps` (khoảng rep như `"8-10"`), `target_weight` (khoảng kg như `"20-24"` hoặc `"Bodyweight"`), `guide_note` (kỹ thuật ngắn gọn).
+   - Chi tiết mở rộng (ví dụ tập theo `lbs`) xem tại [reference/schemas.md](reference/schemas.md).
 
-### Step 3: Thiết kế buổi tập (High Freedom)
-Áp dụng nguyên tắc tăng tiến tải trọng hợp lý:
-- Ghi `name` bằng **tên chuẩn tiếng Anh thông dụng** của bài tập (ví dụ `"Incline Dumbbell Bench Press"`, `"Romanian Deadlift"`) để người tập bấm nút **Copy** trên điện thoại dán sang YouTube tìm đúng video hướng dẫn.
-- Ghi `target_weight` dưới dạng **khoảng số ký** linh hoạt (ví dụ `"20-24"`, `"60-65"`, hoặc `"Bodyweight"`).
-- Ghi `guide_note` ngắn gọn, súc tích về kỹ thuật/nhịp độ (trên điện thoại phần này mặc định ẩn, người tập bấm mới mở).
-
-### Step 4 & 5: Xuất file & Kiểm tra bắt buộc (Low Freedom — Feedback Loop)
-1. Xem quy ước trường dữ liệu và ví dụ mẫu tại [reference/schemas.md](reference/schemas.md).
-2. Ghi file lịch tập vào `plans/YYYY-MM-DD-<slug>.json` (trong đó `id` bên trong JSON phải trùng khớp tên file).
-3. Thực thi bộ kiểm tra ngay lập tức:
-   ```bash
-   node .claude/skills/managing-workouts/scripts/validate_plan.mjs plans/YYYY-MM-DD-<slug>.json
-   ```
-4. Nếu script báo lỗi: sửa đúng trường bị chỉ ra rồi chạy lại lệnh kiểm tra. **Chỉ chuyển sang Step 6 khi script in ra `OK`.**
-
-### Step 6: Đồng bộ lên điện thoại
-Nếu kho đã kết nối GitHub remote, commit và đẩy lên ngay để điện thoại nhận được lịch tập:
-```bash
-git add plans/ context/ && git commit -m "plan: add workout session YYYY-MM-DD-<slug>" && git push
-```
+3. **Giao bài lên iPhone:**
+   - Chạy `node scripts/coach.mjs publish plans/YYYY-MM-DD-<ten-buoi>.json` (có thể truyền nhiều file cùng lúc nếu lên lịch cả tuần).
+   - Script tự động bổ sung `id`, `date`, `unit`, kiểm tra lỗi và `git push` cả `plans/` lẫn `context/` lên GitHub.

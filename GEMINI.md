@@ -1,3 +1,3 @@
-# Workout Coaching Workspace
+# AI Strength Coach Workspace
 
-Đọc [AGENTS.md](AGENTS.md) và thực hiện theo đúng quy trình tại [.claude/skills/managing-workouts/SKILL.md](.claude/skills/managing-workouts/SKILL.md) khi phân tích kết quả tập luyện hoặc lên lịch buổi tập mới.
+Đọc và thực hiện đúng quy trình 3 bước tối giản tại [AGENTS.md](AGENTS.md) (`node scripts/coach.mjs brief` để lấy toàn bộ ngữ cảnh tập luyện từ iPhone và `node scripts/coach.mjs publish plans/YYYY-MM-DD-<slug>.json` để kiểm tra & đẩy bài tập lên iPhone).
