@@ -1,29 +1,17 @@
 # Current Training Program
 
-> File này lưu cấu trúc giáo án hiện tại và quy tắc tăng tiến tải trọng để các Agent nối tiếp nhau giữ mạch huấn luyện nhất quán. Toàn bộ cơ sở y học thể thao & nghiên cứu PubMed nằm tại `context/knowledge-base.md`.
+> Tóm tắt nhanh cho `coach.mjs brief`. Cơ sở khoa học PubMed & lộ trình 6 tháng đầy đủ lưu tại thư mục [`knowledge/`](../knowledge/README.md).
 
-## Lộ trình Phân kỳ Nối tiếp (Sequential Block Periodization — 2.5 đến 3 Tháng)
-Dựa trên phác đồ VLTL 4 tháng đã áp dụng thành công trước đây và thể trạng `1m79 / 93kg`, lộ trình tập lại được chia nối tiếp từng giai đoạn để cơ bắp đủ sức đỡ thân trọng 93kg trước khi tăng độ khó thần kinh & xung lực:
+## Phân kỳ Nối tiếp (Sequential Block Periodization)
+1. **Giai đoạn 1 — Build lại Cơ bắp (Tuần 1 – Tuần 3 của Tháng 1):** 100% tập tạ & máy làm dày cơ đùi trước, đùi sau, mông, đùi trong, cơ dép *Soleus*. Cuối Tuần 3 lót nhẹ 5 phút khảo sát thăng bằng tĩnh & *Plate Step-Down*.
+2. **Giai đoạn 2 — Duy trì Cơ + Thăng bằng Tĩnh & Động (Tuần 4 Tháng 1 $\rightarrow$ Hết Tháng 2):** Đưa 12–15 phút Thăng bằng 1 chân (nhắm mắt, chuyền/đấm tạ gây nhiễu loạn thay bóng BOSU, *Single-Leg RDL*, vươn 3 hướng, *Step-Down* cầm tạ) lên đầu buổi, sau đó duy trì & tăng tạ các bài cơ cốt lõi.
+3. **Giai đoạn 3 — Cơ Sức mạnh + Thăng bằng + Plyometrics (Từ Tháng 3+):** Khi đối xứng 2 chân đạt **LSI ≥ 85–90%**, mở khóa Plyometrics (phanh *Snap-down*, bật tiếp đất dính sàn, nhảy ngang *Skater Hop*, bước rớt hãm lực *Drop Landing* từ chồng tạ đĩa/ghế phẳng).
 
-1. **Giai đoạn 1 — Build lại Cơ bắp & Sức mạnh nền (Tuần 1 đến Tuần 3 của Tháng 1):**
-   - **100% tập trung phát triển cơ bắp và gân quanh khớp** bằng máy khối & tạ rời trong không gian gọn. Chưa tập Plyometrics, chưa nhồi thăng bằng phức tạp khi cơ còn yếu.
-   - Cuối Buổi 2 và Buổi 3 của Tuần 3 lót nhẹ 5 phút khảo sát thăng bằng tĩnh 1 chân (mở mắt $\rightarrow$ nhắm mắt) và kiểm soát bước hạ chậm 4 giây từ chồng bánh tạ để mở đường sang Giai đoạn 2.
-2. **Giai đoạn 2 — Duy trì Tập Cơ + Ghép Tổ hợp Thăng bằng Tĩnh & Động (Tuần 4 của Tháng 1 $\rightarrow$ Hết Tháng 2):**
-   - Đưa khu **Thăng bằng 1 chân** (nhắm mắt, chuyền/đấm tạ đơn gây nhiễu loạn thay bóng BOSU, Single-Leg RDL cầm tạ, vươn 3 hướng Clock Reach, bước hạ hãm lực Plate Step-Down cầm tạ) lên 12–15 phút đầu buổi khi hệ thần kinh nhạy bén nhất, sau đó duy trì & tăng tiến các bài cơ cốt lõi.
-3. **Giai đoạn 3 — Tập Cơ + Thăng bằng Phản xạ + Plyometrics (Từ Tháng 3 trở đi):**
-   - Khi sức mạnh cơ đơn chân đạt đối xứng **LSI ≥ 90%** và đỡ gọn gàng thân trọng 93kg trên 1 chân, tích hợp đầy đủ Plyometrics (nhón phanh Snap-down, bật nhảy tiếp đất dính sàn, nhảy ngang Skater Hop bảo vệ sụn chêm trong, bước rớt hãm lực Drop Landing từ chồng tạ đĩa/ghế phẳng).
+## Cấu trúc Tuần Tháng 1 (`30/11/2026` – `25/12/2026`)
+- **Thứ 2 (Lower A):** Đùi trước, Mông & Bắp chân ngồi (*Soleus* giữ xương chày hỗ trợ ACL).
+- **Thứ 4 (Lower B):** Đùi sau (*Hamstrings*), Chuỗi sau & Đùi trong (bảo vệ ACL & sụn chêm trong).
+- **Thứ 6 (Lower C):** Đơn chân 1-1 xóa lệch lực hai bên.
 
-## Cấu trúc 3 Buổi / Tuần trong Tháng 1 (`30/11/2026` – `25/12/2026`)
-- **Buổi 1 (Thứ 2 — Lower A):** Trọng tâm Đùi trước (Quads), Mông & Cơ dép bắp chân (Soleus — cơ kéo giữ xương chày ra sau bảo vệ ACL).
-- **Buổi 2 (Thứ 4 — Lower B):** Trọng tâm Đùi sau (Hamstrings — vệ sĩ chính của ACL), Chuỗi sau & Cơ khép đùi trong (bọc mặt trong khớp gối và sụn chêm trong).
-- **Buổi 3 (Thứ 6 — Lower C):** Trọng tâm Đơn chân 1-1 (Unilateral Symmetry) rà soát và xóa sạch độ lệch lực giữa chân từng chấn thương và chân lành.
-
-## Quy tắc Tăng tiến & Tinh chỉnh Sau Từng Buổi Tập
-1. **Hiệu chỉnh mức tạ thực tế cho thể trạng 1m79 / 93kg (Calibration):**
-   - Ngay sau khi người tập đẩy log buổi đầu tiên từ iPhone về `logs/`, Coach đối chiếu số kg thực tế:
-     - Với **máy 2 chân (Leg Press, RDL, Calf, Hip Machine)**: người 93kg có thể nâng mức tạ nhanh hơn nếu thấy `target_weight` ban đầu quá nhẹ.
-     - Với **bài 1 chân mang thân trọng (Split Squat, Bulgarian Split Squat, Step-Down)**: vì riêng cơ thể đã nặng 93kg, ưu tiên giữ form gối thẳng tắp, hạ chậm 3–4 giây mượt mà trước khi tăng tạ đơn cầm tay.
-2. **Double Progression & Quy tắc Đèn Giao Thông 24 Giờ:**
-   - 🟢 **Đèn Xanh** (chỉ mỏi cơ, khớp gối êm hoàn toàn sau 24h, đạt cận trên số rep): buổi sau tăng nấc tạ nhỏ nhất (`+2kg` tạ đơn hoặc `+5kg` máy/tạ đòn).
-   - 🟡 **Đèn Vàng** (khớp gối hơi tức nhẹ quá 24h nhưng không sưng): giữ nguyên hoặc giảm 10% tạ, rà lại góc gập gối ≤ 90°.
-   - 🔴 **Đèn Đỏ** (sưng ấm dịch khớp hoặc nhói sắc trong khe khớp): ngưng bài gây nhói, lùi về Isometric giữ tĩnh góc 60°.
+## Quy tắc Hiệu chỉnh Sau Từng Buổi (`logs/`)
+- Sau mỗi buổi có log từ iPhone, đối chiếu số kg thực tế & `user_note` để cập nhật `target_weight` các buổi chưa tập: máy 2 chân có thể nhích nhanh theo sức người `93kg`, còn bài 1 chân mang thân trọng ưu tiên chuẩn trục gối trước khi tăng tạ cầm tay.
+- Áp dụng **Đèn giao thông khớp 24h** (chi tiết tại `knowledge/03-lo-trinh-6-thang-athletic-sc.md`).
