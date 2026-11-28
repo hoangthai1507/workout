@@ -1,0 +1,62 @@
+{
+  "id": "2026-12-21-w4-lower-a",
+  "date": "2026-12-21",
+  "title": "Tuần 4 • Buổi 1 — Thăng Bằng Nhiễu Loạn Tạ + Cơ Đùi Trước",
+  "coach_note": "Bước sang Giai đoạn 2 (Duy trì Cơ + Kết hợp Thăng bằng): Tập 2 bài Thăng bằng ngay 12 phút đầu buổi khi thần kinh nhạy bén nhất, sau đó duy trì mức tạ nặng của Tuần 3 với 3 hiệp sắc nét!",
+  "exercises": [
+    {
+      "id": "single-leg-balance-eyes-closed",
+      "name": "Single-Leg Balance Eyes Closed",
+      "target_sets": 3,
+      "target_reps": "30s",
+      "target_weight": "Bodyweight",
+      "unit": "bw",
+      "guide_note": "Đứng 1 chân trên sàn phẳng (đi tất hoặc giày đế bằng), gối chùng nhẹ 20-25 độ, nhắm mắt giữ vững hông và trục gối trong 30 giây mỗi chân."
+    },
+    {
+      "id": "single-leg-balance-dumbbell-pass",
+      "name": "Single-Leg Balance Dumbbell Pass",
+      "target_sets": 3,
+      "target_reps": "35s",
+      "target_weight": "6-8",
+      "unit": "kg",
+      "guide_note": "Thay bóng BOSU bằng nhiễu loạn tạ: Đứng 1 chân gối chùng 25 độ, chuyền 1 quả tạ đơn 6-8kg vòng quanh eo (nửa thời gian xuôi chiều, nửa ngược chiều) buộc các cơ quanh gối phản xạ khóa khớp tự động."
+    },
+    {
+      "id": "45-degree-leg-press",
+      "name": "45-Degree Leg Press",
+      "target_sets": 3,
+      "target_reps": "8",
+      "target_weight": "85-110",
+      "unit": "kg",
+      "guide_note": "Duy trì mức tạ nặng của Tuần 3 với 3 hiệp chất lượng. Hạ chậm 3 giây đến góc gối ~90 độ, đạp mạnh lên."
+    },
+    {
+      "id": "seated-leg-curl",
+      "name": "Seated Leg Curl",
+      "target_sets": 3,
+      "target_reps": "8-10",
+      "target_weight": "35-45",
+      "unit": "kg",
+      "guide_note": "Móc hết tầm giữ 1 giây, nhả chậm 3 giây."
+    },
+    {
+      "id": "leg-extension",
+      "name": "Leg Extension",
+      "target_sets": 3,
+      "target_reps": "10",
+      "target_weight": "30-40",
+      "unit": "kg",
+      "guide_note": "Siết cứng cơ tứ đầu đùi 1 giây ở đỉnh, hạ chậm 3 giây."
+    },
+    {
+      "id": "seated-calf-raise",
+      "name": "Seated Calf Raise",
+      "target_sets": 3,
+      "target_reps": "10-12",
+      "target_weight": "30-40",
+      "unit": "kg",
+      "guide_note": "Giữ nhịp dừng đáy 1 giây và siết đỉnh 1 giây cho cơ dép Soleus."
+    }
+  ]
+}

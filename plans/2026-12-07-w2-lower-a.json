@@ -1,0 +1,62 @@
+{
+  "id": "2026-12-07-w2-lower-a",
+  "date": "2026-12-07",
+  "title": "Tuần 2 • Buổi 1 — Đùi Trước, Mông & Bắp Chân (Tăng Tải)",
+  "coach_note": "Giai đoạn 1 (Tuần 2 - Tăng khối lượng cơ): Nâng các bài chính từ 3 lên 4 hiệp và nhích nhẹ mức tạ so với Tuần 1 (chừa khoảng 2 rep dự trữ - RIR 2). Nhịp hạ tạ vẫn giữ chuẩn 3 giây.",
+  "exercises": [
+    {
+      "id": "seated-leg-curl",
+      "name": "Seated Leg Curl",
+      "target_sets": 4,
+      "target_reps": "10",
+      "target_weight": "30-40",
+      "unit": "kg",
+      "guide_note": "Tăng nhẹ 1 nấc tạ so với Tuần 1 nếu gối êm. Móc hết tầm giữ 1 giây, nhả chậm 3 giây."
+    },
+    {
+      "id": "45-degree-leg-press",
+      "name": "45-Degree Leg Press",
+      "target_sets": 4,
+      "target_reps": "8-10",
+      "target_weight": "70-95",
+      "unit": "kg",
+      "guide_note": "Tăng 5-10kg tổng tạ so với Tuần 1. Hạ chậm 3 giây đến góc gối ~90 độ, giữ mông dán chặt ghế, đạp mạnh lên."
+    },
+    {
+      "id": "dumbbell-goblet-squat",
+      "name": "Dumbbell Goblet Squat",
+      "target_sets": 3,
+      "target_reps": "8-10",
+      "target_weight": "14-20",
+      "unit": "kg",
+      "guide_note": "Có thể chuyển sang Smith Machine Squat nếu cầm tạ đơn nặng mỏi tay. Xuống chậm 3 giây, gối mở thẳng theo hướng mũi chân."
+    },
+    {
+      "id": "leg-extension",
+      "name": "Leg Extension",
+      "target_sets": 4,
+      "target_reps": "10-12",
+      "target_weight": "25-35",
+      "unit": "kg",
+      "guide_note": "Siết căng đùi trước ở đỉnh 1 giây, hạ chậm 3 giây không thả rơi tạ."
+    },
+    {
+      "id": "seated-hip-abduction-machine",
+      "name": "Seated Hip Abduction Machine",
+      "target_sets": 3,
+      "target_reps": "12-15",
+      "target_weight": "35-45",
+      "unit": "kg",
+      "guide_note": "Mở rộng giữ 1 giây ở điểm căng nhất cơ mông nhỡ, khép lại có kiểm soát."
+    },
+    {
+      "id": "seated-calf-raise",
+      "name": "Seated Calf Raise",
+      "target_sets": 4,
+      "target_reps": "10-12",
+      "target_weight": "25-35",
+      "unit": "kg",
+      "guide_note": "Tăng nhẹ tạ nuôi cơ dép Soleus dày chắc, dừng 1 giây ở đáy và 1 giây ở đỉnh."
+    }
+  ]
+}

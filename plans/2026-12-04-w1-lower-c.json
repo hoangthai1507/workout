@@ -1,0 +1,53 @@
+{
+  "id": "2026-12-04-w1-lower-c",
+  "date": "2026-12-04",
+  "title": "Tuần 1 • Buổi 3 — Cơ Đơn Chân 1-1 Xóa Lệch Lực",
+  "coach_note": "Giai đoạn 1 (100% Build Cơ): Đạp xe nhẹ 4 phút. Quy tắc vàng hôm nay: Mọi bài đều tập TỪNG CHÂN MỘT, luôn bắt đầu bằng chân từng chấn thương trước — chân đó làm được bao nhiêu cái chuẩn thì chân lành chỉ tập đúng bấy nhiêu!",
+  "exercises": [
+    {
+      "id": "dumbbell-split-squat",
+      "name": "Dumbbell Split Squat",
+      "target_sets": 3,
+      "target_reps": "8-10",
+      "target_weight": "8-12",
+      "unit": "kg",
+      "guide_note": "Mỗi bên 8-10 cái (số kg mỗi tay; có thể tập trên Smith Machine nếu thích ổn định hơn). Đứng chân trước chân sau cố định tại chỗ, hạ thẳng người chậm 3 giây đến góc gối ~90 độ, gối trước không đổ vào trong."
+    },
+    {
+      "id": "single-leg-press",
+      "name": "Single-Leg Press",
+      "target_sets": 3,
+      "target_reps": "10",
+      "target_weight": "30-45",
+      "unit": "kg",
+      "guide_note": "Đạp máy Leg Press từng chân một (mỗi chân 10 cái). Hạ chậm 3 giây đến góc gối ~90 độ, ghi chú lại nếu thấy chân chấn thương mỏi sớm hơn chân lành."
+    },
+    {
+      "id": "single-leg-seated-leg-curl",
+      "name": "Single-Leg Seated Leg Curl",
+      "target_sets": 3,
+      "target_reps": "10",
+      "target_weight": "12-20",
+      "unit": "kg",
+      "guide_note": "Ngồi móc đùi sau từng chân một (mỗi chân 10 cái). Kiểm soát nhịp nhả tạ 3 giây thật mượt để gân kheo hai bên khỏe đều nhau."
+    },
+    {
+      "id": "single-leg-extension",
+      "name": "Single-Leg Extension",
+      "target_sets": 3,
+      "target_reps": "10-12",
+      "target_weight": "10-18",
+      "unit": "kg",
+      "guide_note": "Đá đùi trước từng chân một (mỗi chân 10-12 cái). Giữ đỉnh 1 giây cảm nhận rõ cơ đùi trên bánh chè gồng cứng, hạ chậm 3 giây."
+    },
+    {
+      "id": "single-leg-calf-press",
+      "name": "Single-Leg Calf Press",
+      "target_sets": 3,
+      "target_reps": "12",
+      "target_weight": "30-45",
+      "unit": "kg",
+      "guide_note": "Đặt một nửa bàn chân lên mép dưới bàn đạp máy Leg Press, nhón mũi chân từng bên một (mỗi chân 12 cái, gối hơi chùng rất nhẹ bảo vệ khớp)."
+    }
+  ]
+}

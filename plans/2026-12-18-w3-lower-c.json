@@ -1,0 +1,53 @@
+{
+  "id": "2026-12-18-w3-lower-c",
+  "date": "2026-12-18",
+  "title": "Tuần 3 • Buổi 3 — Đỉnh Cơ Đơn Chân + Kiểm Soát Bước Hạ",
+  "coach_note": "Giai đoạn 1 chuyển tiếp: Nâng cấp lên Bulgarian Split Squat để ép cơ đơn chân khỏe tối đa, cuối buổi lót 2 hiệp bước hạ chậm từ bánh tạ để kiểm tra trục gối.",
+  "exercises": [
+    {
+      "id": "bulgarian-split-squat",
+      "name": "Bulgarian Split Squat",
+      "target_sets": 4,
+      "target_reps": "6-8",
+      "target_weight": "10-16",
+      "unit": "kg",
+      "guide_note": "Mỗi chân 6-8 cái (số kg mỗi tay; gác mu bàn chân sau lên ghế băng). Hơi đổ nhẹ thân trên 15 độ, hạ chậm 3 giây đến góc gối trước ~90 độ, đạp mạnh gót chân trước lên."
+    },
+    {
+      "id": "single-leg-press",
+      "name": "Single-Leg Press",
+      "target_sets": 3,
+      "target_reps": "8",
+      "target_weight": "45-65",
+      "unit": "kg",
+      "guide_note": "Mỗi chân 8 cái nặng chắc. Ghi chú lại xem chân từng chấn thương đã tiệm cận sức chân lành chưa."
+    },
+    {
+      "id": "single-leg-seated-leg-curl",
+      "name": "Single-Leg Seated Leg Curl",
+      "target_sets": 3,
+      "target_reps": "8",
+      "target_weight": "18-25",
+      "unit": "kg",
+      "guide_note": "Mỗi chân 8 cái, nhả tạ 3 giây mượt mà."
+    },
+    {
+      "id": "single-leg-extension",
+      "name": "Single-Leg Extension",
+      "target_sets": 3,
+      "target_reps": "8-10",
+      "target_weight": "15-25",
+      "unit": "kg",
+      "guide_note": "Mỗi chân 8-10 cái, siết đỉnh 1 giây, hạ chậm 3 giây."
+    },
+    {
+      "id": "plate-eccentric-step-down",
+      "name": "Plate Eccentric Step-Down",
+      "target_sets": 2,
+      "target_reps": "8",
+      "target_weight": "Bodyweight",
+      "unit": "bw",
+      "guide_note": "Mở đường Kiểm soát khớp: Chồng 2 bánh tạ 20kg dưới sàn (~10-12cm), đứng 1 chân lên đó, trùng gối hạ chậm 4 giây cho gót chân kia chạm nhẹ sàn rồi đạp lên (mỗi chân 8 cái, giữ gối thẳng tắp không lắc vào trong)."
+    }
+  ]
+}

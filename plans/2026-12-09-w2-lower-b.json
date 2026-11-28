@@ -1,0 +1,62 @@
+{
+  "id": "2026-12-09-w2-lower-b",
+  "date": "2026-12-09",
+  "title": "Tuần 2 • Buổi 2 — Đùi Sau, Chuỗi Sau & Đùi Trong (Tăng Tải)",
+  "coach_note": "Giai đoạn 1 (Tuần 2 - Tăng khối lượng cơ): Nâng lên 4 hiệp ở các bài chuỗi sau chủ lực. Tập trung cảm nhận độ căng sâu của đùi sau và mông.",
+  "exercises": [
+    {
+      "id": "barbell-romanian-deadlift",
+      "name": "Barbell Romanian Deadlift",
+      "target_sets": 4,
+      "target_reps": "8-10",
+      "target_weight": "40-55",
+      "unit": "kg",
+      "guide_note": "Có thể dùng tạ đòn hoặc 2 tạ đơn nặng hơn Tuần 1. Lưng phẳng tuyệt đối, gối mở nhẹ cố định, đẩy hông ra sau 3 giây rồi siết mông đứng thẳng."
+    },
+    {
+      "id": "lying-leg-curl",
+      "name": "Lying Leg Curl",
+      "target_sets": 4,
+      "target_reps": "10",
+      "target_weight": "25-35",
+      "unit": "kg",
+      "guide_note": "Tăng 1 nấc tạ so với Tuần 1, ghìm chắc hông sát đệm, nhả tạ 3 giây."
+    },
+    {
+      "id": "machine-hip-thrust",
+      "name": "Machine Hip Thrust",
+      "target_sets": 4,
+      "target_reps": "8-10",
+      "target_weight": "50-70",
+      "unit": "kg",
+      "guide_note": "Tăng tạ so với Tuần 1, đẩy mạnh bằng gót chân và siết cứng cơ mông ở đỉnh 2 giây."
+    },
+    {
+      "id": "seated-hip-adduction-machine",
+      "name": "Seated Hip Adduction Machine",
+      "target_sets": 3,
+      "target_reps": "12",
+      "target_weight": "35-45",
+      "unit": "kg",
+      "guide_note": "Mở ra từ tốn 3 giây, ép đùi trong dứt khoát giữ 1 giây."
+    },
+    {
+      "id": "standing-calf-raise",
+      "name": "Standing Calf Raise",
+      "target_sets": 4,
+      "target_reps": "10-12",
+      "target_weight": "35-50",
+      "unit": "kg",
+      "guide_note": "Hạ chậm 3 giây xuống sâu, nhón cao tối đa giữ 1 giây."
+    },
+    {
+      "id": "wall-tibialis-raise",
+      "name": "Wall Tibialis Raise",
+      "target_sets": 3,
+      "target_reps": "18",
+      "target_weight": "Bodyweight",
+      "unit": "bw",
+      "guide_note": "Bước hai gót chân xa tường hơn Tuần 1 khoảng 3-5cm để tăng độ nặng cho cơ chày trước."
+    }
+  ]
+}

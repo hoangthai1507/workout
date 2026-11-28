@@ -1,0 +1,62 @@
+{
+  "id": "2026-12-25-w4-lower-c",
+  "date": "2026-12-25",
+  "title": "Tuần 4 • Buổi 3 — Thăng Bằng Bước Hãm Lực + Tổng Kết Tháng 1",
+  "coach_note": "Buổi khép lại Tháng 1: Tập kiểm soát bước hạ cầm tạ & phản xạ đấm tạ trên 1 chân, sau đó chốt các bài cơ đơn chân. Cuối buổi nhớ ghi vào Ghi chú cảm nhận độ cân bằng 2 chân để lên giáo án Tháng 2 nhé!",
+  "exercises": [
+    {
+      "id": "plate-eccentric-step-down",
+      "name": "Plate Eccentric Step-Down",
+      "target_sets": 3,
+      "target_reps": "8",
+      "target_weight": "4-8",
+      "unit": "kg",
+      "guide_note": "Nâng cấp cầm tạ đơn mỗi tay 4-8kg: Đứng 1 chân trên chồng 2-3 bánh tạ dày (~12-15cm), hạ chậm 4 giây cho gót chân kia chạm nhẹ sàn rồi đạp lên (mỗi chân 8 cái, trục gối thẳng tắp)."
+    },
+    {
+      "id": "single-leg-balance-dumbbell-punches",
+      "name": "Single-Leg Balance Dumbbell Punches",
+      "target_sets": 3,
+      "target_reps": "30s",
+      "target_weight": "3-5",
+      "unit": "kg",
+      "guide_note": "Đứng 1 chân chùng gối 30 độ, hai tay cầm 2 tạ nhỏ 3-5kg đấm nhanh liên tiếp ra trước và chéo ngang trong 30 giây trong khi hông và đầu gối khóa vững như bê tông."
+    },
+    {
+      "id": "bulgarian-split-squat",
+      "name": "Bulgarian Split Squat",
+      "target_sets": 3,
+      "target_reps": "8",
+      "target_weight": "10-16",
+      "unit": "kg",
+      "guide_note": "Mỗi chân 8 cái, hạ chậm 3 giây đến góc gối trước ~90 độ, đạp mạnh lên."
+    },
+    {
+      "id": "single-leg-press",
+      "name": "Single-Leg Press",
+      "target_sets": 3,
+      "target_reps": "8",
+      "target_weight": "45-65",
+      "unit": "kg",
+      "guide_note": "Bài đo đối xứng cuối Tháng 1: Kiểm tra xem cùng mức tạ này chân từng chấn thương đã đạp khỏe đạt 90-100% số cái so với chân lành chưa và ghi lại vào Ghi chú bài!"
+    },
+    {
+      "id": "single-leg-seated-leg-curl",
+      "name": "Single-Leg Seated Leg Curl",
+      "target_sets": 3,
+      "target_reps": "8-10",
+      "target_weight": "18-25",
+      "unit": "kg",
+      "guide_note": "Mỗi chân 8-10 cái, nhả tạ 3 giây kiểm soát."
+    },
+    {
+      "id": "single-leg-extension",
+      "name": "Single-Leg Extension",
+      "target_sets": 3,
+      "target_reps": "10",
+      "target_weight": "15-25",
+      "unit": "kg",
+      "guide_note": "Mỗi chân 10 cái, siết đỉnh 1 giây, hạ chậm 3 giây."
+    }
+  ]
+}

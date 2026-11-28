@@ -1,0 +1,62 @@
+{
+  "id": "2026-12-23-w4-lower-b",
+  "date": "2026-12-23",
+  "title": "Tuần 4 • Buổi 2 — Thăng Bằng Single-Leg Tạ + Cơ Chuỗi Sau",
+  "coach_note": "Giai đoạn 2 (Cơ + Thăng bằng động): Mở đầu bằng 2 bài thăng bằng động gập hông cầm tạ và vươn chân đa hướng, sau đó vào khu tạ chuỗi sau.",
+  "exercises": [
+    {
+      "id": "single-leg-dumbbell-romanian-deadlift",
+      "name": "Single-Leg Dumbbell Romanian Deadlift",
+      "target_sets": 3,
+      "target_reps": "8",
+      "target_weight": "8-14",
+      "unit": "kg",
+      "guide_note": "Thăng bằng Single-Leg cầm tạ (mỗi chân 8 cái): Tay đối diện chân trụ cầm 1 quả tạ đơn, gập hông vươn chân sau thẳng hàng với lưng trong 3 giây (không vịn), kéo hông đứng dậy giữ thăng bằng trên 1 chân."
+    },
+    {
+      "id": "single-leg-3-way-toe-tap-reach",
+      "name": "Single-Leg 3-Way Toe Tap Reach",
+      "target_sets": 3,
+      "target_reps": "5",
+      "target_weight": "Bodyweight",
+      "unit": "bw",
+      "guide_note": "Mỗi chân 5 vòng (1 vòng = 3 hướng): Đứng trụ 1 chân chùng gối 30 độ, chân kia vươn xa chạm nhẹ mũi chân ở hướng Trước - Chéo sau ngoài - Chéo sau trong mà đầu gối trụ đứng im không lắc vào trong."
+    },
+    {
+      "id": "barbell-romanian-deadlift",
+      "name": "Barbell Romanian Deadlift",
+      "target_sets": 3,
+      "target_reps": "6-8",
+      "target_weight": "50-65",
+      "unit": "kg",
+      "guide_note": "Duy trì mức tạ nặng của Tuần 3, hạ 3 giây căng sâu đùi sau và mông."
+    },
+    {
+      "id": "2-up-1-down-lying-leg-curl",
+      "name": "2-Up 1-Down Lying Leg Curl",
+      "target_sets": 3,
+      "target_reps": "6-8",
+      "target_weight": "25-35",
+      "unit": "kg",
+      "guide_note": "Móc lên bằng 2 chân, rút 1 chân ra và dùng 1 chân nhả tạ chậm 4 giây (mỗi chân 6-8 cái)."
+    },
+    {
+      "id": "seated-hip-adduction-machine",
+      "name": "Seated Hip Adduction Machine",
+      "target_sets": 3,
+      "target_reps": "12",
+      "target_weight": "40-50",
+      "unit": "kg",
+      "guide_note": "Khóa chắc cơ khép đùi trong bảo vệ sụn chêm trong."
+    },
+    {
+      "id": "standing-calf-raise",
+      "name": "Standing Calf Raise",
+      "target_sets": 3,
+      "target_reps": "10-12",
+      "target_weight": "40-55",
+      "unit": "kg",
+      "guide_note": "Hạ chậm 3 giây xuống sâu, nhón cao giữ 1 giây (có thể kẹp thêm 2 hiệp Wall Tibialis Raise dựa tường lúc nghỉ)."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "2026-12-14-w3-lower-a",
+  "date": "2026-12-14",
+  "title": "Tuần 3 • Buổi 1 — Đỉnh Sức Mạnh Cơ Đùi Trước & Mông",
+  "coach_note": "Giai đoạn 1 (Tuần 3 - Đỉnh build cơ): Hôm nay hạ khoảng rep bài chính xuống 6-8 để đẩy mức tạ đầm chắc nhất trong 3 tuần đầu (chừa 1-2 rep chuẩn form - RIR 1-2). Nghỉ đủ 2-2.5 phút ở bài Leg Press.",
+  "exercises": [
+    {
+      "id": "seated-leg-curl",
+      "name": "Seated Leg Curl",
+      "target_sets": 4,
+      "target_reps": "8-10",
+      "target_weight": "35-45",
+      "unit": "kg",
+      "guide_note": "Tạ nặng chắc, móc dứt khoát 1 giây và hãm chậm 3 giây."
+    },
+    {
+      "id": "45-degree-leg-press",
+      "name": "45-Degree Leg Press",
+      "target_sets": 4,
+      "target_reps": "6-8",
+      "target_weight": "85-110",
+      "unit": "kg",
+      "guide_note": "Mức tạ nặng chắc nhất 3 tuần đầu. Hạ chậm 3 giây đến góc gối ~90 độ, không nhấc mông, không chụm gối vào trong khi đạp lên."
+    },
+    {
+      "id": "smith-machine-squat",
+      "name": "Smith Machine Squat",
+      "target_sets": 3,
+      "target_reps": "8",
+      "target_weight": "30-50",
+      "unit": "kg",
+      "guide_note": "Có thể giữ Goblet Squat tạ nặng nếu máy Smith bận. Đặt chân hơi nhích nhẹ về trước thanh đòn, hạ chậm 3 giây tới ngang song song."
+    },
+    {
+      "id": "leg-extension",
+      "name": "Leg Extension",
+      "target_sets": 4,
+      "target_reps": "10",
+      "target_weight": "30-40",
+      "unit": "kg",
+      "guide_note": "Đá kiểm soát mượt mà; riêng ở cái cuối cùng của hiệp thứ 4 hãy giữ tĩnh 10 giây ở lưng chừng biên độ để bơm căng đùi trước."
+    },
+    {
+      "id": "seated-hip-abduction-machine",
+      "name": "Seated Hip Abduction Machine",
+      "target_sets": 3,
+      "target_reps": "12",
+      "target_weight": "40-50",
+      "unit": "kg",
+      "guide_note": "Mở rộng giữ tĩnh 1 giây ở đỉnh, hạ chậm 2 giây."
+    },
+    {
+      "id": "seated-calf-raise",
+      "name": "Seated Calf Raise",
+      "target_sets": 4,
+      "target_reps": "8-10",
+      "target_weight": "30-40",
+      "unit": "kg",
+      "guide_note": "Tạ nặng đầm nuôi độ cứng vững cho gân Achilles và cơ dép Soleus."
+    }
+  ]
+}

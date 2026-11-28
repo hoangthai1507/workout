@@ -1,0 +1,62 @@
+{
+  "id": "2026-12-16-w3-lower-b",
+  "date": "2026-12-16",
+  "title": "Tuần 3 • Buổi 2 — Đỉnh Cơ Chuỗi Sau + Mở Đường Thăng Bằng",
+  "coach_note": "Giai đoạn 1 chuyển tiếp: Đẩy đỉnh sức mạnh cơ đùi sau/mông trong 45 phút đầu, sau đó dành 5 phút cuối khảo sát thăng bằng tĩnh 1 chân để chuẩn bị ghép Thăng bằng vào Tuần 4.",
+  "exercises": [
+    {
+      "id": "barbell-romanian-deadlift",
+      "name": "Barbell Romanian Deadlift",
+      "target_sets": 4,
+      "target_reps": "6-8",
+      "target_weight": "50-65",
+      "unit": "kg",
+      "guide_note": "Tạ đầm chắc nhất 3 tuần đầu. Giữ thanh đòn trượt sát đùi, đẩy hông ra sau 3 giây căng đùi sau, lưng khóa phẳng."
+    },
+    {
+      "id": "2-up-1-down-lying-leg-curl",
+      "name": "2-Up 1-Down Lying Leg Curl",
+      "target_sets": 3,
+      "target_reps": "6-8",
+      "target_weight": "25-35",
+      "unit": "kg",
+      "guide_note": "Bài nâng cấp sức mạnh gân kheo bảo vệ ACL: Dùng 2 chân móc tạ lên, rút 1 chân ra và dùng 1 chân hãm tạ hạ xuống thật chậm trong 4 giây (mỗi chân 6-8 cái)."
+    },
+    {
+      "id": "machine-hip-thrust",
+      "name": "Machine Hip Thrust",
+      "target_sets": 4,
+      "target_reps": "8",
+      "target_weight": "60-80",
+      "unit": "kg",
+      "guide_note": "Đẩy hông mạnh mẽ, khóa siết cơ mông 2 giây ở đỉnh."
+    },
+    {
+      "id": "seated-hip-adduction-machine",
+      "name": "Seated Hip Adduction Machine",
+      "target_sets": 3,
+      "target_reps": "10-12",
+      "target_weight": "40-50",
+      "unit": "kg",
+      "guide_note": "Kiểm soát lượt mở ra 3 giây, ép chặt 1 giây."
+    },
+    {
+      "id": "standing-calf-raise",
+      "name": "Standing Calf Raise",
+      "target_sets": 4,
+      "target_reps": "10",
+      "target_weight": "40-55",
+      "unit": "kg",
+      "guide_note": "Hạ chậm 3 giây xuống sâu, nhón bật cao giữ 1 giây."
+    },
+    {
+      "id": "single-leg-balance-eyes-closed",
+      "name": "Single-Leg Balance Eyes Closed",
+      "target_sets": 3,
+      "target_reps": "30s",
+      "target_weight": "Bodyweight",
+      "unit": "bw",
+      "guide_note": "Mở đường Thăng bằng (mỗi chân 30 giây): Đứng 1 chân trên sàn cứng, gối hơi chùng 20 độ (không khóa thẳng gối). 2 hiệp đầu mở mắt, hiệp 3 thử nhắm mắt và ghi chú lại độ vững của gối nhé!"
+    }
+  ]
+}
