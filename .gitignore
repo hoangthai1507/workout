@@ -1,0 +1,5 @@
+.DS_Store
+.superpowers/
+.env
+.env.*
+node_modules/
