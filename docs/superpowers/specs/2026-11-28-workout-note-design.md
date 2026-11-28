@@ -1,127 +1,231 @@
-# Thiết kế Hệ thống Sổ tay Tập Gym Cá nhân & Bộ nhớ AI Agent (`workout-note`)
+# Technical Specification: `workout-note` (Anthropic Agent & Context Engineering Standard)
 
-- **Ngày thiết kế:** 2026-11-28
-- **Thư mục dự án:** `/Users/thai/workout`
-- **Mục tiêu cốt lõi:** Tạo một "tờ note buổi tập" gọn nhẹ xem và ghi chép trực tiếp trên điện thoại tại phòng gym, đồng bộ hai chiều qua GitHub về thư mục local trên máy Mac để bất kỳ AI Agent nào (hiện tại hoặc tương lai) đều đọc hiểu lịch sử tập luyện và tiếp tục lên lịch tập mới.
+- **Date:** 2026-11-28
+- **Workspace:** `/Users/thai/workout`
+- **Architecture Pattern:** Composable File-System State + Anthropic Agent Skills (Progressive Disclosure & Plan-Validate-Execute) + Zero-Build Mobile PWA
 
 ---
 
-## 1. Kiến trúc Tổng thể & Luồng Hoạt động
+## Contents
+1. [Design Philosophy (Anthropic Principles)](#1-design-philosophy-anthropic-principles)
+2. [System Architecture & Directory Layout](#2-system-architecture--directory-layout)
+3. [Agent Context & Skill Architecture (`CLAUDE.md` + `managing-workouts`)](#3-agent-context--skill-architecture-claudemd--managing-workouts)
+4. [Canonical Data Contracts (`plans/` & `logs/`)](#4-canonical-data-contracts-plans--logs)
+5. [Mobile Web App Specification (`app/`)](#5-mobile-web-app-specification-app)
+6. [Sync, Offline Resilience & Security](#6-sync-offline-resilience--security)
+7. [Verification & Evaluation Strategy](#7-verification--evaluation-strategy)
+
+---
+
+## 1. Design Philosophy (Anthropic Principles)
+
+Hệ thống tuân thủ trực tiếp các nguyên tắc **Context Engineering** và **Agent Skill Authoring Best Practices** của Anthropic:
+
+1. **Simple, Composable Workflows over Complex Frameworks:** Không dùng database ngầm hay backend trung gian. Trạng thái hệ thống là các file văn bản tường minh trên đĩa (`context/`, `plans/`, `logs/`), đồng bộ qua Git.
+2. **Context Window is a Public Good (Progressive Disclosure):**
+   - File gốc `CLAUDE.md` / `AGENTS.md` giữ dưới **60 dòng** (chỉ chứa bản đồ thư mục, ranh giới quyền ghi và liên kết kích hoạt Skill).
+   - Quy trình chi tiết nằm trong Skill `managing-workouts/SKILL.md` (< 150 dòng), tham chiếu **tối đa 1 cấp (one-level deep)** tới `reference/schemas.md` để không lãng phí token khi chưa cần thiết.
+3. **Calibrated Degrees of Freedom ("Bridge vs. Open Field"):**
+   - **High Freedom (Tự do cao):** Phân tích sinh học thể thao, chọn bài tập, điều chỉnh volume/mức tạ dựa trên cảm nhận thực tế của người tập.
+   - **Low Freedom (Khuôn khổ cứng):** Cấu trúc JSON, tên file, quy trình kiểm tra lỗi trước khi đẩy lên GitHub.
+4. **Plan-Validate-Execute Feedback Loop ("Solve, Don't Punt"):**
+   - Cung cấp sẵn script định danh (`scripts/status.mjs` và `scripts/validate_plan.mjs`). Agent thực thi script thay vì tự đoán trạng thái hoặc tự kiểm tra JSON bằng mắt; nếu script báo lỗi, Agent sửa theo thông báo cụ thể rồi chạy lại cho đến khi đạt `OK` mới được `git push`.
+5. **Consistent Terminology:** Thống nhất tuyệt đối tên gọi xuyên suốt mã nguồn, tài liệu và Agent prompt: `plan`, `log`, `target_sets`, `target_reps`, `target_weight`, `guide_note` (hướng dẫn của Agent), `user_note` (ghi chú từng bài của người tập), `session_note` (ghi chú tổng buổi tập).
+
+---
+
+## 2. System Architecture & Directory Layout
 
 ```mermaid
 flowchart LR
-    subgraph Mac["Máy Mac (/Users/thai/workout)"]
-        Agent["AI Coach Agent"]
-        Context["AGENTS.md + context/"]
-        PlansLocal["plans/*.json"]
-        LogsLocal["logs/*.json"]
+    subgraph Local["Máy Mac (/Users/thai/workout)"]
+        CLAUDE["CLAUDE.md / AGENTS.md"]
+        Skill[".claude/skills/managing-workouts/"]
+        Validator["scripts/validate_plan.mjs"]
+        Context["context/ (profile.md, program.md)"]
+        Plans["plans/<id>.json"]
+        Logs["logs/<id>.json"]
     end
 
-    subgraph GitHub["Private GitHub Repository"]
-        RepoPlans["plans/*.json"]
-        RepoLogs["logs/*.json"]
+    subgraph Repo["Private GitHub Repo"]
+        RemotePlans["plans/<id>.json"]
+        RemoteLogs["logs/<id>.json"]
     end
 
-    subgraph Phone["Điện thoại tại Phòng Gym (PWA)"]
-        UI["Giao diện Note Buổi Tập"]
-        Draft["localStorage (Lưu nháp offline)"]
+    subgraph Mobile["Điện thoại tại Phòng Gym (PWA)"]
+        CardUI["Editorial Note UI"]
+        Draft["localStorage Drafts"]
     end
 
-    Context --> Agent
-    LogsLocal --> Agent
-    Agent -->|"Tạo lịch & git push"| PlansLocal --> RepoPlans
-    RepoPlans -->|"Tải lịch qua GitHub API"| UI
-    UI <-->|"Tự lưu mỗi thao tác"| Draft
-    UI -->|"Bấm Lưu buổi tập (PUT API)"| RepoLogs
-    RepoLogs -->|"git pull trước khi phân tích"| LogsLocal
+    CLAUDE --> Skill
+    Context --> Skill
+    Logs --> Skill
+    Skill -->|"1. Draft"| Plans
+    Plans -->|"2. Validate"| Validator
+    Validator -->|"3. git push"| RemotePlans
+    RemotePlans -->|"GET Contents API"| CardUI
+    CardUI <-->|"Auto-save mỗi thao tác"| Draft
+    CardUI -->|"PUT Contents API"| RemoteLogs
+    RemoteLogs -->|"scripts/status.mjs (git pull)"| Logs
 ```
 
-### Nguyên tắc thiết kế hệ thống
-1. **Tách biệt quyền ghi (Zero Git Conflict):**
-   - AI Agent chỉ tạo/sửa file trong `plans/` và `context/`.
-   - Điện thoại chỉ đọc `plans/` và ghi kết quả vào `logs/`.
-   - Hai phía không bao giờ ghi đè lên cùng một file nên triệt tiêu hoàn toàn lỗi xung đột Git (`merge conflict`).
-2. **Không phụ thuộc máy Mac khi đi tập:** Điện thoại giao tiếp trực tiếp với GitHub qua REST API (bằng Fine-Grained Personal Access Token lưu riêng trên trình duyệt điện thoại). Máy Mac ở nhà tắt nguồn hoàn toàn vẫn dùng bình thường.
-3. **Offline-first tại phòng tập:** Mọi thao tác chạm/nhập số trên điện thoại được ghi tức thì vào `localStorage`. Phòng tập mất sóng hoặc trình duyệt bị đóng đột ngột không làm mất dữ liệu đang tập.
-4. **Zero-Build Frontend:** Giao diện viết bằng HTML5, CSS3 và Vanilla ES Modules thuần trong thư mục `app/`, không cần bước biên dịch (`npm run build`), dễ triển khai tĩnh (Vercel / Cloudflare Pages / GitHub Pages với thư mục gốc `app/`) và bền vững lâu dài.
-
----
-
-## 2. Cấu trúc Thư mục Dự án
+### Cấu trúc cây thư mục chuẩn
 
 ```text
 /Users/thai/workout/
-├── AGENTS.md                 # Quy chuẩn vận hành bắt buộc cho mọi AI Agent
-├── CLAUDE.md                 # Trỏ về AGENTS.md để Claude tự động nhận diện
-├── GEMINI.md                 # Trỏ về AGENTS.md để Gemini/Antigravity tự động nhận diện
-├── README.md                 # Hướng dẫn cài đặt lên điện thoại & tạo GitHub Token (1 lần)
-├── .gitignore                # Loại trừ file tạm hệ thống (.DS_Store, .superpowers/, .env*)
+├── CLAUDE.md                                     # Bộ nhớ gốc tinh gọn (< 60 dòng) cho Claude
+├── AGENTS.md                                     # Bản chuẩn tương đương cho mọi Coding Agent
+├── GEMINI.md                                     # Điểm vào cho Gemini / Antigravity
+├── README.md                                     # Hướng dẫn gắn lên điện thoại & tạo GitHub Token
+├── .gitignore
+├── .claude/
+│   └── skills/
+│       └── managing-workouts/                    # Chuẩn Anthropic Skill (gerund naming)
+│           ├── SKILL.md                          # Quy trình huấn luyện & checklist (< 150 dòng)
+│           ├── reference/
+│           │   └── schemas.md                    # Chuẩn JSON & ví dụ đầu vào/đầu ra cụ thể
+│           └── scripts/
+│               ├── status.mjs                    # git pull + tổng hợp buổi chưa tập & 5 log gần nhất
+│               └── validate_plan.mjs             # Kiểm tra nghiêm ngặt file plan JSON trước khi push
+├── .agents/
+│   └── skills/
+│       └── managing-workouts -> ../../../.claude/skills/managing-workouts
 ├── context/
-│   ├── profile.md            # Hồ sơ người tập: thể trạng, mục tiêu, chấn thương, thiết bị
-│   └── program.md            # Khung giáo án hiện tại, phân chia buổi tập, quy tắc tăng tạ
+│   ├── profile.md                                # Thể trạng, mục tiêu, chấn thương, thiết bị phòng tập
+│   └── program.md                                # Khung lịch tập hiện tại & nguyên tắc tăng tiến
 ├── plans/
-│   └── YYYY-MM-DD-<slug>.json # Lịch tập từng buổi do Agent tạo
+│   └── YYYY-MM-DD-<slug>.json                    # Kế hoạch buổi tập (Agent ghi — Điện thoại chỉ đọc)
 ├── logs/
-│   └── YYYY-MM-DD-<slug>.json # Kết quả tập thực tế từ điện thoại gửi về (khớp mã với plans/)
-├── app/                      # Vỏ ứng dụng Web (PWA) mở trên điện thoại
-│   ├── index.html            # Trang giao diện chính
-│   ├── styles.css            # Giao diện tối ưu di động, thao tác 1 ngón tay cái
-│   ├── app.js                # Điều phối sự kiện giao diện & trạng thái màn hình
-│   ├── manifest.json         # Cấu hình PWA để "Thêm vào Màn hình chính" như ứng dụng thật
-│   ├── sw.js                 # Service Worker lưu đệm tài nguyên giao diện tĩnh
-│   ├── icons/                # Icon màn hình chính cho iOS / Android
-│   └── core/                 # Các module logic thuần (dùng chung cho trình duyệt & kiểm thử)
-│       ├── workout-model.js  # Chuẩn hóa plan, khởi tạo set, cập nhật set/ghi chú, xuất log
-│       ├── storage.js        # Quản lý cấu hình, cache danh sách lịch & bản nháp localStorage
-│       ├── github-client.js  # Đọc plans/, kiểm tra logs/, ghi idempotent logs/ qua GitHub API
-│       └── utf8-base64.js    # Mã hóa / giải mã Base64 an toàn tuyệt đối cho tiếng Việt UTF-8
+│   └── YYYY-MM-DD-<slug>.json                    # Kết quả thực tế (Điện thoại ghi — Agent chỉ đọc)
+├── app/                                          # Zero-build Mobile PWA (chỉ xuất bản thư mục này)
+│   ├── index.html
+│   ├── styles.css
+│   ├── app.js
+│   ├── manifest.json
+│   ├── sw.js
+│   ├── icons/
+│   └── core/
+│       ├── workout-model.js
+│       ├── storage.js
+│       ├── github-client.js
+│       └── utf8-base64.js
 └── tests/
-    └── core.test.mjs         # Bộ kiểm thử tự động chạy bằng `node --test`
+    └── workout.test.mjs                          # Kiểm thử tự động toàn bộ core + validator scripts
 ```
 
 ---
 
-## 3. Chuẩn Dữ liệu Giao tiếp (`Data Contracts`)
+## 3. Agent Context & Skill Architecture (`CLAUDE.md` + `managing-workouts`)
 
-### 3.1. File Kế hoạch Buổi tập (`plans/<id>.json`) — Do Agent tạo
-Tên file khớp chính xác với trường `id` (`<id>.json`), định dạng khuyến nghị `YYYY-MM-DD-<slug>.json` (ví dụ: `2026-11-29-push.json`).
+### 3.1. Mẫu `CLAUDE.md` / `AGENTS.md` (Ngắn gọn, đi thẳng vào hành động)
+
+```markdown
+# Workout Coaching Workspace
+
+Hệ thống quản lý lịch tập và nhật ký phòng gym cá nhân. Điện thoại của người tập đọc trực tiếp `plans/*.json` và ghi kết quả thực tế về `logs/*.json` thông qua GitHub.
+
+## Directory Boundaries (Strict)
+- `context/profile.md`, `context/program.md`: Hồ sơ người tập và khung giáo án hiện tại. Cập nhật khi mục tiêu, lịch sinh hoạt hoặc tình trạng chấn thương thay đổi.
+- `plans/<id>.json`: Lịch tập do Agent tạo. Luôn kiểm tra bằng script trước khi commit.
+- `logs/<id>.json`: Dữ liệu thực tế từ điện thoại gửi về. **KHÔNG BAO GIỜ tự ý sửa hoặc ghi đè file trong `logs/`.**
+- `app/`: Mã nguồn giao diện điện thoại. Không chỉnh sửa khi chỉ làm nhiệm vụ lên lịch tập.
+
+## Coaching & Planning Workflow
+Khi người dùng yêu cầu xem tiến độ, phân tích buổi tập hoặc lên lịch tập mới, **BẮT BUỘC** đọc và làm theo quy trình tại:
+- [.claude/skills/managing-workouts/SKILL.md](.claude/skills/managing-workouts/SKILL.md)
+```
+
+### 3.2. Mẫu `.claude/skills/managing-workouts/SKILL.md` (Chuẩn Anthropic)
+
+````markdown
+---
+name: managing-workouts
+description: Analyzes completed gym workout logs, tracks progressive overload, updates trainee context, and generates validated workout plan JSON files synced to GitHub. Use when planning workouts, reviewing gym performance, adjusting training programs, or checking uncompleted sessions in this repository.
+---
+
+# Managing Workouts
+
+## Workflow Checklist
+
+Sao chép checklist này để theo dõi tiến độ khi lên lịch hoặc phân tích buổi tập:
+
+```
+Workout Planning Progress:
+- [ ] Step 1: Đồng bộ & kiểm tra trạng thái (`node .claude/skills/managing-workouts/scripts/status.mjs`)
+- [ ] Step 2: Đọc `context/profile.md`, `context/program.md` và các file `logs/` gần nhất
+- [ ] Step 3: Phân tích tải tập & thống nhất buổi tập với người dùng
+- [ ] Step 4: Ghi file `plans/YYYY-MM-DD-<slug>.json` theo chuẩn tại `reference/schemas.md`
+- [ ] Step 5: Chạy kiểm tra (`node .claude/skills/managing-workouts/scripts/validate_plan.mjs plans/<file>.json`)
+- [ ] Step 6: Commit & `git push` lên GitHub để đồng bộ ra điện thoại
+```
+
+## Step-by-Step Instructions
+
+### Step 1: Đồng bộ & kiểm tra trạng thái
+Thực thi lệnh (không cần đọc mã nguồn script):
+```bash
+node .claude/skills/managing-workouts/scripts/status.mjs
+```
+Script này tự động `git pull --rebase --autostash` (nếu đã gắn remote) và in ra: danh sách buổi tập trong `plans/` chưa hoàn thành cùng tóm tắt 5 buổi gần nhất trong `logs/`.
+
+### Step 2: Đọc ngữ cảnh & phản hồi thực tế
+- Đọc `context/profile.md` và `context/program.md`.
+- Đọc chi tiết các file mới nhất trong `logs/`, đặc biệt chú ý `user_note` (ghi chú từng bài) và `session_note` (cảm nhận cuối buổi) để phát hiện dấu hiệu quá tải, đau khớp hoặc dư sức.
+
+### Step 3: Thiết kế buổi tập (High Freedom)
+Áp dụng nguyên tắc tăng tiến tải trọng (progressive overload):
+- Đưa ra khoảng mức tạ hợp lý tại `target_weight` (ví dụ `"20-24"` kg) để người tập linh hoạt theo thể lực trong ngày.
+- Viết `name` bằng tên chuẩn tiếng Anh thông dụng của bài tập (ví dụ `"Incline Dumbbell Bench Press"`) để người tập bấm Copy tìm video hướng dẫn trên YouTube chính xác nhất.
+- Viết `guide_note` ngắn gọn, tập trung vào điểm mấu chốt kỹ thuật (mặc định ẩn trên điện thoại, người tập bấm mới mở).
+
+### Step 4 & 5: Xuất file & Kiểm tra vòng lặp (Low Freedom — Feedback Loop)
+1. Xem quy định trường dữ liệu và ví dụ mẫu tại [reference/schemas.md](reference/schemas.md).
+2. Ghi file vào `plans/YYYY-MM-DD-<slug>.json`.
+3. Chạy kiểm tra bắt buộc:
+   ```bash
+   node .claude/skills/managing-workouts/scripts/validate_plan.mjs plans/YYYY-MM-DD-<slug>.json
+   ```
+4. Nếu script báo lỗi: sửa đúng trường bị lỗi và chạy lại bước 3. **Chỉ chuyển sang bước tiếp theo khi script trả về `OK`.**
+
+### Step 6: Đẩy lịch lên điện thoại
+```bash
+git add plans/ context/ && git commit -m "plan: add workout session YYYY-MM-DD-<slug>" && git push
+```
+````
+
+---
+
+## 4. Canonical Data Contracts (`plans/` & `logs/`)
+
+### 4.1. Plan File (`plans/<id>.json`) — Agent tạo, Điện thoại chỉ đọc
 
 ```json
 {
   "id": "2026-11-29-push",
   "date": "2026-11-29",
   "title": "Push — Ngực, Vai, Tay sau",
-  "coach_note": "Khởi động kỹ khớp vai 5 phút. Giữ nhịp hạ tạ có kiểm soát.",
+  "coach_note": "Khởi động kỹ khớp vai 5 phút. Tập trung kiểm soát nhịp hạ tạ 2 giây.",
   "exercises": [
     {
-      "id": "incline-dumbbell-press",
+      "id": "incline-dumbbell-bench-press",
       "name": "Incline Dumbbell Bench Press",
       "target_sets": 4,
       "target_reps": "8-10",
       "target_weight": "20-24",
       "unit": "kg",
-      "guide_note": "Chỉnh ghế dốc 30 độ, ép bả vai sát ghế, hạ tạ chậm 2 giây mở khuỷu tay 45-60 độ."
+      "guide_note": "Ghế dốc 30 độ, ép chặt hai bả vai vào ghế, mở khuỷu tay góc 45-60 độ khi hạ tạ."
     }
   ]
 }
 ```
 
-**Quy ước các trường:**
-- `id` *(bắt buộc, string)*: Mã định danh duy nhất của buổi tập, trùng tên file (không tính `.json`).
-- `date` *(bắt buộc, string `YYYY-MM-DD`)*: Ngày dự kiến tập.
-- `title` *(bắt buộc, string)*: Tiêu đề buổi tập hiển thị đầu màn hình.
-- `coach_note` *(tùy chọn, string)*: Lời dặn chung đầu buổi từ Agent.
-- `exercises` *(bắt buộc, array)*:
-  - `id` *(string)*: Mã bài tập dạng slug. Nếu Agent thiếu trường này, app tự sinh từ chỉ số + tên bài để không bao giờ lỗi.
-  - `name` *(bắt buộc, string)*: Tên chuẩn của bài tập (dùng để hiển thị và sao chép nhanh sang YouTube).
-  - `target_sets` *(bắt buộc, number >= 1)*: Số hiệp mục tiêu.
-  - `target_reps` *(bắt buộc, string hoặc number)*: Số lần lặp mục tiêu, hỗ trợ dạng khoảng như `"8-10"` hoặc số cố định `"12"`.
-  - `target_weight` *(bắt buộc, string hoặc number)*: Khoảng mức tạ gợi ý từ bao nhiêu đến bao nhiêu (ví dụ `"20-24"`, `"60"`, hoặc `"Bodyweight"`).
-  - `unit` *(tùy chọn, string, mặc định `"kg"`)*: Đơn vị mức tạ (`"kg"`, `"lbs"`, `"bw"`).
-  - `guide_note` *(tùy chọn, string)*: Hướng dẫn kỹ thuật / lưu ý thực hiện bài tập từ Agent (mặc định ẩn trên giao diện, bấm mới mở).
+**Quy tắc kiểm tra của `validate_plan.mjs`:**
+- Tên file phải trùng khớp hoàn toàn với `<id>.json`.
+- `date` đúng định dạng `YYYY-MM-DD` hợp lệ.
+- `exercises` là mảng có ít nhất 1 phần tử; mỗi phần tử bắt buộc có `id` (kebab-case duy nhất trong buổi), `name` (chuỗi không rỗng), `target_sets` (số nguyên `1..20`), `target_reps` (chuỗi không rỗng, ví dụ `"8-10"` hoặc `"12"`), `target_weight` (chuỗi khoảng tạ như `"20-24"`, `"60"`, hoặc `"Bodyweight"`), `unit` (`"kg"` | `"lbs"` | `"bw"`).
+- `guide_note` và `coach_note` là chuỗi tùy chọn (nếu không có thì để chuỗi rỗng `""` hoặc lược bỏ).
 
-### 3.2. File Kết quả Thực tế (`logs/<id>.json`) — Do Điện thoại ghi
-Khi người dùng lưu kết quả của `plans/<id>.json`, điện thoại ghi vào `logs/<id>.json`:
+### 4.2. Log File (`logs/<id>.json`) — Điện thoại ghi, Agent chỉ đọc
 
 ```json
 {
@@ -131,10 +235,10 @@ Khi người dùng lưu kết quả của `plans/<id>.json`, điện thoại ghi
   "updated_at": "2026-11-29T18:45:00+07:00",
   "title": "Push — Ngực, Vai, Tay sau",
   "status": "completed",
-  "session_note": "Hôm nay ngủ đủ, lên mức 24kg ở 2 hiệp cuối vẫn giữ chuẩn form.",
+  "session_note": "Ngủ đủ giấc, hai hiệp cuối bài ngực lên mức 24kg vẫn kiểm soát tốt.",
   "exercises": [
     {
-      "id": "incline-dumbbell-press",
+      "id": "incline-dumbbell-bench-press",
       "name": "Incline Dumbbell Bench Press",
       "completed": true,
       "target": {
@@ -149,97 +253,95 @@ Khi người dùng lưu kết quả của `plans/<id>.json`, điện thoại ghi
         { "set": 3, "weight": "24", "reps": "9", "done": true },
         { "set": 4, "weight": "24", "reps": "8", "done": true }
       ],
-      "user_note": "Hiệp 4 hơi căng vai phải nhẹ nhưng không đau"
+      "user_note": "Hiệp 4 hơi mỏi vai trước nhưng khớp vai êm"
     }
   ]
 }
 ```
 
-**Quy ước trạng thái hoàn thành:**
-- Ở cấp bài tập: `completed = true` khi có ít nhất 1 hiệp được đánh dấu `done: true`.
-- Ở cấp buổi tập:
-  - `status = "completed"` khi **tất cả** bài tập đều có ít nhất 1 hiệp `done: true`.
-  - `status = "partial"` khi mới hoàn thành một phần số bài tập (hoặc lưu giữa buổi).
-- Khi xuất file log, hệ thống lưu toàn bộ các hiệp đã hiển thị (với cờ `done: true/false` rõ ràng) để Agent biết chính xác hiệp nào thực sự đã tập, hiệp nào bỏ qua.
+---
 
-### 3.3. Bộ nhớ & Giao thức cho Agent (`AGENTS.md` + `context/`)
-`AGENTS.md` định nghĩa quy trình bắt buộc cho bất kỳ Agent nào làm việc trong `/Users/thai/workout`:
-1. **Đầu phiên làm việc:** Chạy `git pull --rebase` để lấy toàn bộ file `logs/` mới nhất từ điện thoại về máy.
-2. **Đọc ngữ cảnh:** Đọc `context/profile.md`, `context/program.md`, danh sách `plans/` chưa tập và 5–10 file mới nhất trong `logs/`.
-3. **Phân tích & Lên lịch:** Dựa trên mức tạ thực tế (`sets`), cảm nhận (`user_note`, `session_note`) để điều chỉnh mức tạ/số rep hợp lý và xuất file `plans/YYYY-MM-DD-<slug>.json` đúng chuẩn.
-4. **Cập nhật hồ sơ dài hạn:** Nếu người tập thay đổi mục tiêu, lịch sinh hoạt hoặc báo chấn thương mới, cập nhật ngay vào `context/profile.md` hoặc `context/program.md`.
-5. **Cuối phiên làm việc:** Kiểm tra cú pháp JSON hợp lệ rồi tự động `git add`, `git commit`, `git push` để bài tập xuất hiện ngay trên điện thoại.
+## 5. Mobile Web App Specification (`app/`)
+
+### 5.1. Ngôn ngữ Thị giác (Editorial Logbook Aesthetic)
+Lấy cảm hứng từ triết lý tối giản, ấm áp và sắc nét của sổ tay biên tập (tránh kiểu giao diện neon rối mắt thường gặp):
+- **Bảng màu:** Nền giấy ấm dịu mắt dưới đèn phòng tập (`#FAF9F5`), thẻ bài tập trắng ngà (`#FFFFFF`) viền mảnh (`#E6E4DC`), chữ mực đen sâu dễ đọc (`#141413`), điểm nhấn cam đất (`#C96442`) và xanh lá trầm (`#2D6A4F`) cho trạng thái hoàn thành hiệp. Hỗ trợ tự động giao diện tối (`prefers-color-scheme: dark`) dịu mắt.
+- **Chữ số thẳng hàng:** Áp dụng `font-variant-numeric: tabular-nums` cho toàn bộ cột Set, Kg, Rep để con số thẳng cột tuyệt đối.
+- **Vùng chạm một tay:** Mọi nút bấm tương tác (`Copy`, `Hướng dẫn`, `Ghi chú`, nút tích `✓`, ô nhập số) đều đạt chiều cao tối thiểu `44px` chuẩn di động.
+
+### 5.2. Bố cục chi tiết từng khu vực trên màn hình điện thoại
+
+```text
+┌──────────────────────────────────────────────┐
+│ [2026-11-29 • Push — Ngực, Vai... ▾] [↻] [⚙] │  <- Thanh chọn buổi tập
+│ Push — Ngực, Vai, Tay sau                    │
+│ Lời dặn: Khởi động kỹ khớp vai 5 phút...     │
+├──────────────────────────────────────────────┤
+│ 1. Incline Dumbbell Bench Press    [📋 Copy] │  <- Bấm Copy tên bài tìm YouTube
+│    4 sets × 8–10 reps • 20–24 kg             │  <- Khoảng rep & khoảng số ký
+│    [📖 Hướng dẫn ▾]   [✏️ Ghi chú]           │  <- Cả hai mặc định ĐÓNG/ẨN
+│                                              │
+│    (Khung hướng dẫn chỉ mở khi bấm Hướng dẫn)│
+│                                              │
+│    SET     MỨC TẠ (kg)    SỐ REP      XONG   │
+│     1      [   20   ]     [  8  ]     [ ✓ ]  │
+│     2      [   20   ]     [  8  ]     [   ]  │
+│     3      [   20   ]     [  8  ]     [   ]  │
+│     4      [   20   ]     [  8  ]     [   ]  │
+│    [+ Thêm set]  [− Bớt set]                 │
+│                                              │
+│    (Ô nhập user_note chỉ hiện khi bấm Ghi chú│
+│     hoặc khi đã có chữ bên trong)            │
+├──────────────────────────────────────────────┤
+│ Ghi chú tổng kết buổi tập                    │  <- Cuối danh sách các bài
+│ ┌──────────────────────────────────────────┐ │
+│ │ Nhập cảm nhận chung toàn buổi tập...     │ │
+│ └──────────────────────────────────────────┘ │
+│ Trạng thái: Đã lưu nháp trên máy • 18:42     │
+│ [         Lưu buổi tập lên GitHub          ] │
+└──────────────────────────────────────────────┘
+```
+
+### 5.3. Quy tắc tương tác chi tiết
+1. **Nút `Copy` cạnh tên mỗi bài tập:** Sao chép chính xác chuỗi `exercise.name` vào clipboard (`navigator.clipboard.writeText` kèm cơ chế dự phòng `textarea + execCommand('copy')` cho iOS WebView/PWA). Đổi nhãn nút thành `✓ Đã chép` trong 1.5 giây để phản hồi rõ ràng.
+2. **Nút `Hướng dẫn` (`guide_note`):**
+   - Chỉ hiển thị nút nếu `guide_note` có nội dung.
+   - Mặc định thu gọn (`hidden`). Bấm vào mới mở khung hướng dẫn kỹ thuật của bài đó; bấm lần nữa thu gọn lại.
+3. **Nút `Ghi chú` (`user_note`):**
+   - Mặc định ẩn vùng nhập liệu bên dưới bài tập để danh sách bài gọn gàng.
+   - Bấm vào nút `Ghi chú` sẽ mở `<textarea>` ngay dưới phần hiệp tập của bài đó và đưa con trỏ vào ô nhập.
+   - Nếu bài tập đã có nội dung `user_note` (từ lần gõ trước trong buổi hoặc tải lại từ log cũ), khung ghi chú tự động giữ mở để người tập nhìn thấy ngay ghi chú của mình.
+4. **Nhập số ký & số rep mượt mà:**
+   - Gợi ý mặc định ban đầu lấy cận dưới từ khoảng mục tiêu (ví dụ `"20-24"` điền sẵn `20`, `"8-10"` điền sẵn `8`; nếu `"Bodyweight"` thì để trống số kg và hiện chữ mờ `BW`).
+   - Khi chạm vào ô số, tự chọn toàn bộ giá trị cũ (`select()`) để nhập số mới ngay không cần xóa lùi.
+   - Khi người tập đổi mức tạ ở Set `k`, các Set `> k` bên dưới nếu **chưa tích xong (`done: false`) và chưa từng chỉnh tay riêng** sẽ tự cập nhật theo mức tạ mới để không phải nhập lặp lại 4 lần.
+5. **Ghi chú tổng kết cuối buổi (`session_note`):** Đặt ở dưới cùng sau tất cả các thẻ bài tập để tổng kết chung cho Agent.
 
 ---
 
-## 4. Thiết kế Giao diện Điện thoại (`app/`)
+## 6. Sync, Offline Resilience & Security
 
-### 4.1. Chọn buổi tập thông minh (Header)
-- Khi mở app, hệ thống tải danh sách `plans/` và đối chiếu với danh sách `logs/`:
-  1. Nếu có buổi tập trùng ngày hôm nay (`date === YYYY-MM-DD` theo giờ địa phương): ưu tiên mở ngay buổi đó (kể cả khi vừa bấm lưu giữa chừng trong hôm nay).
-  2. Nếu không có buổi trùng hôm nay: tự động mở **buổi tập chưa có trong `logs/` sớm nhất** (giúp đi tập lệch ngày vẫn thấy ngay bài cần tập).
-  3. Nếu mọi buổi đều đã tập xong: mở buổi gần nhất.
-- Có thanh chọn buổi tập (`<select>`) để chuyển nhanh giữa các buổi (hiển thị nhãn `✓ Đã lưu` cho các buổi đã có log).
-- Có nút `↻ Làm mới` để kéo lịch mới từ GitHub và nút `⚙️` để mở cài đặt kết nối GitHub.
-
-### 4.2. Bố cục Thẻ từng Bài tập (Exercise Card)
-Mỗi bài tập hiển thị dưới dạng một thẻ gọn, rõ ràng trên màn hình dọc điện thoại:
-
-1. **Dòng tiêu đề bài tập:**
-   - Số thứ tự + **Tên bài tập** (`exercise.name`).
-   - Ngay bên cạnh tên bài là **nút Copy tên bài** (icon sao chép, vùng chạm tối thiểu 40×40px): bấm vào sẽ copy chính xác `exercise.name` vào bộ nhớ tạm để dán tìm trên YouTube, đồng thời hiện phản hồi ngắn `Đã copy ✓` trong 1.5 giây.
-2. **Dòng thông số mục tiêu:**
-   - Hiển thị rõ số hiệp, khoảng rep và khoảng mức tạ do Agent đề xuất, ví dụ: `4 sets × 8-10 reps • 20-24 kg`.
-3. **Cụm nút mở rộng tùy chọn (thu gọn mặc định cho thoáng màn hình):**
-   - **Nút `📖 Hướng dẫn`:** Chỉ hiển thị khi bài tập có `guide_note`. **Mặc định đóng/ẩn nội dung**; người dùng bấm vào mới mở khung hướng dẫn kỹ thuật ngay bên dưới, bấm lại thì thu gọn.
-   - **Nút `✏️ Ghi chú`:** **Mặc định ẩn ô nhập ghi chú bài tập**; khi bấm vào nút này, bên dưới danh sách hiệp của bài tập mới hiện ra ô nhập `user_note`. *(Nếu bài tập đó đã có sẵn nội dung ghi chú do người dùng nhập trước đó hoặc từ bản nháp thì tự động hiển thị để không bị sót thông tin, người dùng vẫn có thể bấm nút để ẩn/hiện).*
-4. **Bảng nhập từng hiệp (`Set 1..N`):**
-   - Khởi tạo sẵn `target_sets` dòng.
-   - Giá trị gợi ý ban đầu: tự trích xuất cận dưới của khoảng tạ/rep (ví dụ `"20-24"` -> gợi ý `20`, `"8-10"` -> gợi ý `8`; nếu `"Bodyweight"` -> để trống mức tạ và đặt placeholder) để nếu tập đúng mức khởi điểm chỉ cần bấm tích `✓`.
-   - Khi chạm vào ô số (`inputmode="decimal"` cho mức tạ, `inputmode="numeric"` cho số rep), tự bôi đen toàn bộ số cũ (`select()`) để gõ đè ngay không cần bấm xóa lùi.
-   - **Điền nối tiếp thông minh:** Khi sửa mức tạ ở một hiệp (ví dụ đổi Hiệp 1 từ `20` lên `22`), các hiệp phía dưới của cùng bài đó nếu **chưa tích hoàn thành và chưa từng bị chỉnh tay riêng** sẽ tự cập nhật theo mức `22` để tiết kiệm thao tác nhập lặp lại.
-   - Cột cuối mỗi dòng là nút tích hoàn thành **`[✓]`** kích thước lớn, đổi màu rõ rệt khi đã hoàn thành hiệp.
-   - Dưới bảng hiệp có nút nhỏ `+ Thêm set` / `− Bớt set` phòng khi thực tế tập nhiều hoặc ít hiệp hơn kế hoạch.
-5. **Ô ghi chú riêng của bài tập (`user_note`):**
-   - Nằm cuối thẻ bài tập, chỉ hiện khi người dùng bật nút `✏️ Ghi chú` (hoặc khi đang có chữ).
-
-### 4.3. Phần Cuối Buổi tập & Thanh Lưu Kết quả
-- **Khung Ghi chú Tổng kết Buổi tập (`session_note`):** Nằm ở cuối danh sách tất cả các bài tập, cho phép ghi nhận xét chung của cả buổi (thể lực, giấc ngủ, thời gian tập, cảm giác chung).
-- **Trạng thái & Nút Lưu chính:**
-  - Hiển thị rõ trạng thái hiện tại: `Đã lưu nháp trên máy lúc HH:MM` hoặc `Đã đồng bộ lên GitHub ✓`.
-  - Nút lớn **`Lưu buổi tập`** đẩy dữ liệu lên `logs/<plan_id>.json` trên GitHub.
+1. **Chọn buổi tập mặc định khi mở app:**
+   - Ưu tiên 1: Buổi tập có `date` trùng ngày hôm nay theo múi giờ điện thoại (kể cả đã bấm lưu một phần trong hôm nay).
+   - Ưu tiên 2: Buổi tập chưa có mặt trong `logs/` có ngày sớm nhất (hỗ trợ đi tập bù lệch ngày).
+   - Ưu tiên 3: Buổi tập mới nhất trong danh sách.
+2. **Lưu nháp tức thời (`localStorage`):**
+   - Mọi thao tác chạm đều ghi ngay lập tức vào khóa `workout_note:draft:<plan_id>` kèm dấu thời gian `updated_at`.
+   - Danh sách `plans/` gần nhất được lưu đệm tại `workout_note:plans_cache` để xem bài tập ngay cả khi mất mạng hoàn toàn trong phòng tập.
+3. **Đồng bộ GitHub an toàn & chống xung đột:**
+   - Chuyển đổi chuỗi JSON tiếng Việt sang Base64 qua `TextEncoder` (`Uint8Array` -> nhị phân -> Base64) đảm bảo không bao giờ lỗi ký tự UTF-8.
+   - Trước mỗi lệnh `PUT /repos/{owner}/{repo}/contents/logs/<id>.json`, gọi `GET` (`cache: "no-store"`) để lấy `sha` mới nhất nếu file đã tồn tại trên GitHub, cho phép bấm **Lưu buổi tập** nhiều lần trong buổi mà không gặp lỗi `409 Conflict`.
+4. **An toàn thông tin:**
+   - `GitHub Fine-Grained Personal Access Token` (chỉ cấp quyền `Contents: Read and write` trên duy nhất 1 repo `workout`) chỉ lưu trong `localStorage` của điện thoại, không bao giờ nằm trong mã nguồn.
 
 ---
 
-## 5. Bảo mật, Đồng bộ Offline & Xử lý Lỗi
+## 7. Verification & Evaluation Strategy
 
-1. **Bảo mật thông tin truy cập:**
-   - Thông tin `owner`, `repo`, `branch` và `GitHub Fine-Grained Token` chỉ lưu trong `localStorage` trên thiết bị người dùng, tuyệt đối không lưu trong mã nguồn hay commit lên Git.
-   - Hướng dẫn triển khai chỉ xuất bản thư mục `app/` làm trang tĩnh; dữ liệu trong `plans/`, `logs/`, `context/` giữ riêng tư trong Private GitHub Repo.
-2. **Cơ chế lưu nháp & khôi phục (`localStorage`):**
-   - Mọi thay đổi (sửa kg, sửa rep, tích hiệp, thêm/bớt hiệp, ghi chú bài, ghi chú tổng buổi) đều ghi ngay vào `workout_note:draft:<plan_id>`.
-   - Nếu buổi tập đã có `logs/<plan_id>.json` trên GitHub mà chưa có bản nháp mới hơn trên máy, app tải dữ liệu từ `logs/<plan_id>.json` lên để người dùng xem lại hoặc cập nhật tiếp.
-   - Bản sao danh sách `plans/` được cache tại `workout_note:plans_cache` để mở xem được ngay cả khi vào phòng tập mất mạng hoàn toàn.
-3. **Ghi file an toàn lên GitHub REST API:**
-   - Mã hóa nội dung JSON sang Base64 qua `TextEncoder` (`UTF-8` chuẩn) để không bao giờ lỗi ký tự tiếng Việt có dấu.
-   - Trước khi `PUT /repos/{owner}/{repo}/contents/logs/<plan_id>.json`, gọi `GET` (với `cache: "no-store"`) để lấy `sha` hiện tại nếu file đã tồn tại, đảm bảo bấm Lưu nhiều lần trong buổi không bao giờ gặp lỗi `409 Conflict`.
-   - Mọi lỗi mạng (`Offline`, `401 Token không hợp lệ`, `404 Sai tên repo`, `409`) đều hiển thị thông báo tiếng Việt rõ nguyên nhân và giữ nguyên toàn bộ bản nháp trên điện thoại.
-
----
-
-## 6. Chiến lược Kiểm thử & Xác minh Chất lượng
-
-1. **Unit Tests tự động (`tests/core.test.mjs` chạy bằng `node --test`):**
-   - Kiểm thử mã hóa/giải mã `utf8-base64` với chuỗi tiếng Việt đầy đủ dấu và ký tự đặc biệt.
-   - Kiểm thử `workout-model`:
-     - Đọc `plan` có khoảng tạ (`"20-24"`), khoảng rep (`"8-10"`), hướng dẫn bài tập (`guide_note`).
-     - Logic chọn buổi tập mặc định (trùng ngày hôm nay, lệch ngày chưa tập, đã tập hết).
-     - Logic điền nối tiếp mức tạ sang các hiệp chưa tập, thêm/bớt hiệp, cập nhật ghi chú từng bài & ghi chú tổng buổi.
-     - Xuất đúng định dạng `logs/<plan_id>.json` với trạng thái `completed` / `partial`.
-   - Kiểm thử `storage` & `github-client` (với mock `fetch` và mock `localStorage`):
-     - Khôi phục bản nháp khi mất mạng.
-     - Gọi `GET` lấy `sha` rồi `PUT` cập nhật lại file log nhiều lần liên tiếp không lỗi.
-2. **Kiểm thử giao diện thực tế trên trình duyệt giả lập kích thước điện thoại (Mobile Viewport):**
-   - Xác minh mặc định `guide_note` và ô `user_note` đều ẩn gọn; bấm nút `Hướng dẫn` và `Ghi chú` đóng/mở mượt mà.
-   - Xác minh nút `Copy` cạnh tên bài sao chép đúng tên bài tập.
-   - Xác minh ô ghi chú tổng cuối buổi và lưu nháp hoạt động chính xác sau khi tải lại trang (`reload`).
+1. **Automated Unit & Script Tests (`node --test tests/workout.test.mjs`):**
+   - Kiểm thử `utf8-base64.js`: Mã hóa và giải mã hai chiều tiếng Việt có dấu phức tạp và emoji.
+   - Kiểm thử `workout-model.js`: Tách cận dưới khoảng tạ `"20-24"`, điền nối tiếp mức tạ sang hiệp sau, thêm/bớt hiệp, ẩn/hiện ghi chú, tính trạng thái `completed`/`partial` và chọn buổi tập mặc định khi lệch ngày.
+   - Kiểm thử `github-client.js` & `storage.js`: Lưu nháp offline, đọc danh sách `plans/`, tạo mới `logs/` lần đầu và cập nhật lại `logs/` lần 2 với `sha`.
+   - Kiểm thử `validate_plan.mjs`: Chấp nhận file chuẩn và bắt chính xác từng lỗi thiếu trường, sai định dạng ngày, lệch `id` với tên file.
+2. **End-to-End Mobile UI Verification:**
+   - Khởi chạy máy chủ tĩnh nội bộ, kiểm tra giao diện ở khung hình điện thoại (`390×844`): xác nhận mặc định ẩn hướng dẫn & ghi chú bài tập, bấm nút mở đúng khu vực, nút Copy sao chép chính xác tên bài, nhập hiệp + ghi chú tổng buổi và giữ nguyên dữ liệu sau khi tải lại trang.
