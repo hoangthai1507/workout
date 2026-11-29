@@ -9,7 +9,7 @@
       "name": "Barbell Romanian Deadlift",
       "target_sets": 4,
       "target_reps": "6-8",
-      "target_weight": "50-65",
+      "target_weight": "60-75",
       "unit": "kg",
       "guide_note": "Tạ đầm chắc nhất 3 tuần đầu. Giữ thanh đòn trượt sát đùi, đẩy hông ra sau 3 giây căng đùi sau, lưng khóa phẳng."
     },
@@ -18,7 +18,7 @@
       "name": "2-Up 1-Down Lying Leg Curl",
       "target_sets": 3,
       "target_reps": "6-8",
-      "target_weight": "25-35",
+      "target_weight": "30-45",
       "unit": "kg",
       "guide_note": "Bài nâng cấp sức mạnh gân kheo bảo vệ ACL: Dùng 2 chân móc tạ lên, rút 1 chân ra và dùng 1 chân hãm tạ hạ xuống thật chậm trong 4 giây (mỗi chân 6-8 cái)."
     },
@@ -27,7 +27,7 @@
       "name": "Machine Hip Thrust",
       "target_sets": 4,
       "target_reps": "8",
-      "target_weight": "60-80",
+      "target_weight": "70-95",
       "unit": "kg",
       "guide_note": "Đẩy hông mạnh mẽ, khóa siết cơ mông 2 giây ở đỉnh."
     },
@@ -36,7 +36,7 @@
       "name": "Seated Hip Adduction Machine",
       "target_sets": 3,
       "target_reps": "10-12",
-      "target_weight": "40-50",
+      "target_weight": "45-60",
       "unit": "kg",
       "guide_note": "Kiểm soát lượt mở ra 3 giây, ép chặt 1 giây."
     },
@@ -45,7 +45,7 @@
       "name": "Standing Calf Raise",
       "target_sets": 4,
       "target_reps": "10",
-      "target_weight": "40-55",
+      "target_weight": "60-80",
       "unit": "kg",
       "guide_note": "Hạ chậm 3 giây xuống sâu, nhón bật cao giữ 1 giây."
     },

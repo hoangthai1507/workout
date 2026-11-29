@@ -9,9 +9,9 @@
       "name": "Plate Eccentric Step-Down",
       "target_sets": 3,
       "target_reps": "8",
-      "target_weight": "4-8",
+      "target_weight": "Bodyweight",
       "unit": "kg",
-      "guide_note": "Nâng cấp cầm tạ đơn mỗi tay 4-8kg: Đứng 1 chân trên chồng 2-3 bánh tạ dày (~12-15cm), hạ chậm 4 giây cho gót chân kia chạm nhẹ sàn rồi đạp lên (mỗi chân 8 cái, trục gối thẳng tắp)."
+      "guide_note": "Nâng độ cao chồng bánh tạ từ 10cm lên ~15cm (3 bánh tạ dày): Với cơ thể 93kg, chỉ dùng trọng lượng cơ thể (hoặc ôm nhẹ 1 tạ 4-6kg trước ngực nếu thấy dư sức) hạ chậm 4 giây đã cực căng đùi trước mà vẫn êm khớp gối (mỗi chân 8 cái)."
     },
     {
       "id": "single-leg-balance-dumbbell-punches",
@@ -27,7 +27,7 @@
       "name": "Bulgarian Split Squat",
       "target_sets": 3,
       "target_reps": "8",
-      "target_weight": "10-16",
+      "target_weight": "6-12",
       "unit": "kg",
       "guide_note": "Mỗi chân 8 cái, hạ chậm 3 giây đến góc gối trước ~90 độ, đạp mạnh lên."
     },
@@ -36,7 +36,7 @@
       "name": "Single-Leg Press",
       "target_sets": 3,
       "target_reps": "8",
-      "target_weight": "45-65",
+      "target_weight": "50-70",
       "unit": "kg",
       "guide_note": "Bài đo đối xứng cuối Tháng 1: Kiểm tra xem cùng mức tạ này chân từng chấn thương đã đạp khỏe đạt 90-100% số cái so với chân lành chưa và ghi lại vào Ghi chú bài!"
     },
@@ -45,7 +45,7 @@
       "name": "Single-Leg Seated Leg Curl",
       "target_sets": 3,
       "target_reps": "8-10",
-      "target_weight": "18-25",
+      "target_weight": "20-28",
       "unit": "kg",
       "guide_note": "Mỗi chân 8-10 cái, nhả tạ 3 giây kiểm soát."
     },
@@ -54,7 +54,7 @@
       "name": "Single-Leg Extension",
       "target_sets": 3,
       "target_reps": "10",
-      "target_weight": "15-25",
+      "target_weight": "18-26",
       "unit": "kg",
       "guide_note": "Mỗi chân 10 cái, siết đỉnh 1 giây, hạ chậm 3 giây."
     }

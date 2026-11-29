@@ -9,7 +9,7 @@
       "name": "Seated Leg Curl",
       "target_sets": 3,
       "target_reps": "10-12",
-      "target_weight": "25-35",
+      "target_weight": "30-40",
       "unit": "kg",
       "guide_note": "Tập đùi sau mở màn giúp bơm máu làm êm mặt sau gối trước khi đạp nặng. Móc hết biên độ 1 giây, nhả tạ chậm có kiểm soát 3 giây."
     },
@@ -18,34 +18,34 @@
       "name": "45-Degree Leg Press",
       "target_sets": 3,
       "target_reps": "10-12",
-      "target_weight": "60-80",
+      "target_weight": "80-100",
       "unit": "kg",
-      "guide_note": "Đặt chân rộng bằng vai, lưng và mông ép chặt ghế. Hạ chậm 3 giây đến góc gối ~90 độ (không ép quá sâu sát ngực), gối hướng thẳng mũi chân, đẩy lên không khóa cứng khớp gối."
+      "guide_note": "Tổng kg bánh tạ lắp vào máy. Đặt chân rộng bằng vai, hạ chậm 3 giây dừng ở góc gối ~85-90 độ (bảo vệ sụn chêm trong), gối thẳng hướng mũi chân, đẩy lên không khóa cứng gối."
     },
     {
-      "id": "dumbbell-goblet-squat",
-      "name": "Dumbbell Goblet Squat",
+      "id": "smith-machine-box-squat",
+      "name": "Smith Machine Box Squat",
       "target_sets": 3,
       "target_reps": "10",
-      "target_weight": "12-16",
+      "target_weight": "20-35",
       "unit": "kg",
-      "guide_note": "Ôm 1 quả tạ đơn sát trước ngực, đứng tại chỗ rộng hơn vai một chút. Hạ chậm 3 giây đến ngang song song, giữ thân người vững, đạp cả bàn chân đứng lên."
+      "guide_note": "Đặt 1 ghế băng phẳng ngay sau mông làm cữ chặn góc ~90 độ (vừa khít chiều cao 1m79, bảo vệ tuyệt đối sụn chêm trong & giữ ống đồng đứng thẳng giảm tải ACL). Hạ chậm 3 giây tới khi mông chạm nhẹ mặt ghế (không ngồi thả lỏng) rồi đạp mạnh lên. Có thể ôm 1 tạ đơn tập Dumbbell Box Squat nếu máy Smith bận."
     },
     {
       "id": "leg-extension",
       "name": "Leg Extension",
       "target_sets": 3,
       "target_reps": "12",
-      "target_weight": "20-30",
+      "target_weight": "25-35",
       "unit": "kg",
-      "guide_note": "Đá lên mượt mà (không giật cục), siết cứng cơ đùi trước ôm sát gối 1 giây ở đỉnh, hạ tạ chậm 3 giây."
+      "guide_note": "Đá mượt giữ đỉnh 1 giây, hạ chậm 3 giây. Lưu ý cho ACL độ 2: nếu cảm thấy hơi căng sâu trong gối ở đoạn duỗi thẳng hết cỡ thì chỉ đá tới góc chùng nhẹ 35-40 độ; nếu gối êm hoàn toàn thì đi hết biên độ."
     },
     {
       "id": "seated-hip-abduction-machine",
       "name": "Seated Hip Abduction Machine",
       "target_sets": 3,
       "target_reps": "12-15",
-      "target_weight": "30-40",
+      "target_weight": "35-50",
       "unit": "kg",
       "guide_note": "Hơi đổ nhẹ thân trên về trước, mở hai đùi sang ngang giữ 1 giây để kích hoạt cơ mông nhỡ (giữ trục đùi-gối thẳng), khép lại chậm 2 giây."
     },
@@ -54,7 +54,7 @@
       "name": "Seated Calf Raise",
       "target_sets": 3,
       "target_reps": "12-15",
-      "target_weight": "20-30",
+      "target_weight": "25-35",
       "unit": "kg",
       "guide_note": "Bài chủ lực nuôi cơ dép Soleus hỗ trợ dây chằng ACL. Hạ gót sâu hết cỡ dừng 1 giây, nhón cao siết 1 giây."
     }

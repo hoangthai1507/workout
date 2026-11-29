@@ -27,7 +27,7 @@
       "name": "45-Degree Leg Press",
       "target_sets": 3,
       "target_reps": "8",
-      "target_weight": "85-110",
+      "target_weight": "100-135",
       "unit": "kg",
       "guide_note": "Duy trì mức tạ nặng của Tuần 3 với 3 hiệp chất lượng. Hạ chậm 3 giây đến góc gối ~90 độ, đạp mạnh lên."
     },
@@ -36,7 +36,7 @@
       "name": "Seated Leg Curl",
       "target_sets": 3,
       "target_reps": "8-10",
-      "target_weight": "35-45",
+      "target_weight": "40-50",
       "unit": "kg",
       "guide_note": "Móc hết tầm giữ 1 giây, nhả chậm 3 giây."
     },
@@ -45,7 +45,7 @@
       "name": "Leg Extension",
       "target_sets": 3,
       "target_reps": "10",
-      "target_weight": "30-40",
+      "target_weight": "35-45",
       "unit": "kg",
       "guide_note": "Siết cứng cơ tứ đầu đùi 1 giây ở đỉnh, hạ chậm 3 giây."
     },
@@ -54,7 +54,7 @@
       "name": "Seated Calf Raise",
       "target_sets": 3,
       "target_reps": "10-12",
-      "target_weight": "30-40",
+      "target_weight": "35-45",
       "unit": "kg",
       "guide_note": "Giữ nhịp dừng đáy 1 giây và siết đỉnh 1 giây cho cơ dép Soleus."
     }

@@ -9,7 +9,7 @@
       "name": "Dumbbell Romanian Deadlift",
       "target_sets": 3,
       "target_reps": "10",
-      "target_weight": "14-18",
+      "target_weight": "16-22",
       "unit": "kg",
       "guide_note": "Số kg tính cho mỗi tay cầm 1 tạ đơn. Mở nhẹ đầu gối cố định ~15 độ, đẩy mông ra sau trượt tạ sát đùi xuống giữa ống đồng trong 3 giây cho căng đùi sau, siết mông kéo lên."
     },
@@ -18,7 +18,7 @@
       "name": "Lying Leg Curl",
       "target_sets": 3,
       "target_reps": "10-12",
-      "target_weight": "20-30",
+      "target_weight": "25-35",
       "unit": "kg",
       "guide_note": "Ép chặt hông xuống đệm ghế khi móc tạ lên (tránh chổng mông), giữ 1 giây rồi nhả tạ chậm 3 giây."
     },
@@ -27,7 +27,7 @@
       "name": "Machine Hip Thrust",
       "target_sets": 3,
       "target_reps": "10-12",
-      "target_weight": "40-60",
+      "target_weight": "50-70",
       "unit": "kg",
       "guide_note": "Có thể thay bằng Smith Machine Hip Thrust nếu máy bận. Cằm thu nhẹ về ngực, đạp gót đẩy hông lên ngang song song sàn, siết chặt cơ mông 2 giây ở đỉnh."
     },
@@ -36,7 +36,7 @@
       "name": "Seated Hip Adduction Machine",
       "target_sets": 3,
       "target_reps": "12-15",
-      "target_weight": "30-40",
+      "target_weight": "35-50",
       "unit": "kg",
       "guide_note": "Làm khỏe khối cơ khép đùi trong bọc mặt trong khớp gối. Mở ra từ tốn 3 giây trong biên độ thoải mái, ép vào giữ 1 giây."
     },
@@ -45,7 +45,7 @@
       "name": "Standing Calf Raise",
       "target_sets": 3,
       "target_reps": "12",
-      "target_weight": "30-45",
+      "target_weight": "40-60",
       "unit": "kg",
       "guide_note": "Giữ gối thẳng vừa phải (không ưỡn khóa ngược gối), hạ gót chậm 3 giây kéo giãn bắp chuối, nhón hết biên độ giữ 1 giây."
     },

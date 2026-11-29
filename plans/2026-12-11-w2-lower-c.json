@@ -2,23 +2,23 @@
   "id": "2026-12-11-w2-lower-c",
   "date": "2026-12-11",
   "title": "Tuần 2 • Buổi 3 — Cơ Đơn Chân 1-1 Toàn Diện (Tăng Tải)",
-  "coach_note": "Giai đoạn 1 (Tuần 2 - Tăng khối lượng cơ): Nâng Split Squat lên 4 hiệp và giảm nhẹ rep về 8-10 với tạ đầm hơn. Luôn tập chân từng chấn thương trước!",
+  "coach_note": "Giai đoạn 1 (Tuần 2 - Đơn chân 1-1): Nâng Split Squat lên 4 hiệp. Nhớ quy ước: 1 Set = hoàn thành cả 2 chân (chân chấn thương tập trước). Ưu tiên giữ gối thẳng hướng mũi chân với thân trọng 93kg trước khi ham tạ nặng.",
   "exercises": [
     {
       "id": "dumbbell-split-squat",
       "name": "Dumbbell Split Squat",
       "target_sets": 4,
       "target_reps": "8",
-      "target_weight": "10-14",
+      "target_weight": "6-10",
       "unit": "kg",
-      "guide_note": "Mỗi chân 8 cái (số kg mỗi tay hoặc dùng Smith Machine). Hạ chậm 3 giây đến góc gối ~90 độ, giữ cẳng chân trước gần thẳng đứng, đạp mạnh lên."
+      "guide_note": "Mỗi chân 8 cái (6-10kg mỗi tay hoặc trên máy Smith). Hạ chậm 3 giây đến góc gối ~90 độ, giữ cẳng chân trước gần thẳng đứng."
     },
     {
       "id": "single-leg-press",
       "name": "Single-Leg Press",
       "target_sets": 3,
       "target_reps": "8-10",
-      "target_weight": "35-55",
+      "target_weight": "40-60",
       "unit": "kg",
       "guide_note": "Mỗi chân 8-10 cái. Chân từng chấn thương làm trước và quyết định số cái cho chân lành."
     },
@@ -27,7 +27,7 @@
       "name": "Single-Leg Seated Leg Curl",
       "target_sets": 3,
       "target_reps": "8-10",
-      "target_weight": "15-22",
+      "target_weight": "18-25",
       "unit": "kg",
       "guide_note": "Mỗi chân 8-10 cái, nhả tạ 3 giây giữ lực căng liên tục ở đùi sau."
     },
@@ -36,7 +36,7 @@
       "name": "Single-Leg Extension",
       "target_sets": 3,
       "target_reps": "10",
-      "target_weight": "12-20",
+      "target_weight": "15-22",
       "unit": "kg",
       "guide_note": "Mỗi chân 10 cái, siết đỉnh 1 giây làm dày đều đùi trước hai bên."
     },
@@ -45,7 +45,7 @@
       "name": "Single-Leg Calf Press",
       "target_sets": 3,
       "target_reps": "10-12",
-      "target_weight": "35-55",
+      "target_weight": "40-60",
       "unit": "kg",
       "guide_note": "Mỗi chân 10-12 cái trên bàn đạp Leg Press, kiểm soát biên độ cổ chân sâu và chắc."
     }

@@ -27,7 +27,7 @@
       "name": "Barbell Romanian Deadlift",
       "target_sets": 3,
       "target_reps": "6-8",
-      "target_weight": "50-65",
+      "target_weight": "60-75",
       "unit": "kg",
       "guide_note": "Duy trì mức tạ nặng của Tuần 3, hạ 3 giây căng sâu đùi sau và mông."
     },
@@ -36,7 +36,7 @@
       "name": "2-Up 1-Down Lying Leg Curl",
       "target_sets": 3,
       "target_reps": "6-8",
-      "target_weight": "25-35",
+      "target_weight": "30-45",
       "unit": "kg",
       "guide_note": "Móc lên bằng 2 chân, rút 1 chân ra và dùng 1 chân nhả tạ chậm 4 giây (mỗi chân 6-8 cái)."
     },
@@ -45,7 +45,7 @@
       "name": "Seated Hip Adduction Machine",
       "target_sets": 3,
       "target_reps": "12",
-      "target_weight": "40-50",
+      "target_weight": "45-60",
       "unit": "kg",
       "guide_note": "Khóa chắc cơ khép đùi trong bảo vệ sụn chêm trong."
     },
@@ -54,7 +54,7 @@
       "name": "Standing Calf Raise",
       "target_sets": 3,
       "target_reps": "10-12",
-      "target_weight": "40-55",
+      "target_weight": "60-80",
       "unit": "kg",
       "guide_note": "Hạ chậm 3 giây xuống sâu, nhón cao giữ 1 giây (có thể kẹp thêm 2 hiệp Wall Tibialis Raise dựa tường lúc nghỉ)."
     }

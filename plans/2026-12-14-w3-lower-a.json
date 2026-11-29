@@ -9,7 +9,7 @@
       "name": "Seated Leg Curl",
       "target_sets": 4,
       "target_reps": "8-10",
-      "target_weight": "35-45",
+      "target_weight": "40-50",
       "unit": "kg",
       "guide_note": "Tạ nặng chắc, móc dứt khoát 1 giây và hãm chậm 3 giây."
     },
@@ -18,25 +18,25 @@
       "name": "45-Degree Leg Press",
       "target_sets": 4,
       "target_reps": "6-8",
-      "target_weight": "85-110",
+      "target_weight": "100-135",
       "unit": "kg",
       "guide_note": "Mức tạ nặng chắc nhất 3 tuần đầu. Hạ chậm 3 giây đến góc gối ~90 độ, không nhấc mông, không chụm gối vào trong khi đạp lên."
     },
     {
-      "id": "smith-machine-squat",
-      "name": "Smith Machine Squat",
+      "id": "smith-machine-box-squat",
+      "name": "Smith Machine Box Squat",
       "target_sets": 3,
       "target_reps": "8",
-      "target_weight": "30-50",
+      "target_weight": "40-60",
       "unit": "kg",
-      "guide_note": "Có thể giữ Goblet Squat tạ nặng nếu máy Smith bận. Đặt chân hơi nhích nhẹ về trước thanh đòn, hạ chậm 3 giây tới ngang song song."
+      "guide_note": "Hạ chậm 3 giây chạm nhẹ mông lên ghế băng phẳng (cữ an toàn ~90 độ), gồng chặt core đạp mạnh lên."
     },
     {
       "id": "leg-extension",
       "name": "Leg Extension",
       "target_sets": 4,
       "target_reps": "10",
-      "target_weight": "30-40",
+      "target_weight": "35-45",
       "unit": "kg",
       "guide_note": "Đá kiểm soát mượt mà; riêng ở cái cuối cùng của hiệp thứ 4 hãy giữ tĩnh 10 giây ở lưng chừng biên độ để bơm căng đùi trước."
     },
@@ -45,7 +45,7 @@
       "name": "Seated Hip Abduction Machine",
       "target_sets": 3,
       "target_reps": "12",
-      "target_weight": "40-50",
+      "target_weight": "45-60",
       "unit": "kg",
       "guide_note": "Mở rộng giữ tĩnh 1 giây ở đỉnh, hạ chậm 2 giây."
     },
@@ -54,7 +54,7 @@
       "name": "Seated Calf Raise",
       "target_sets": 4,
       "target_reps": "8-10",
-      "target_weight": "30-40",
+      "target_weight": "35-45",
       "unit": "kg",
       "guide_note": "Tạ nặng đầm nuôi độ cứng vững cho gân Achilles và cơ dép Soleus."
     }
