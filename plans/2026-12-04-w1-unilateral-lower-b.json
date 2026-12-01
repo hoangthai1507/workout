@@ -1,0 +1,62 @@
+{
+  "id": "2026-12-04-w1-unilateral-lower-b",
+  "date": "2026-12-04",
+  "title": "Tuần 1 • Buổi 2/2 — Đơn Chân 1-1, Mông & Giáp Khớp Trong",
+  "coach_note": "Buổi thứ 2 khép lại Tuần 1 (có thể tập Thứ 6 hoặc Thứ 7): Quy ước cho 3 bài Đơn chân đầu buổi — tập xong chân chấn thương + chân lành mới tính là 1 Set (chân chấn thương tập trước và quyết định số rep). Nhớ ghi chú nếu 2 chân lệch sức nhé!",
+  "exercises": [
+    {
+      "id": "single-leg-seated-leg-curl",
+      "name": "Single-Leg Seated Leg Curl",
+      "target_sets": 3,
+      "target_reps": "10",
+      "target_weight": "15-22",
+      "unit": "kg",
+      "guide_note": "Ngồi móc đùi sau từng chân một (mỗi chân 10 cái; có thể dùng Lying Leg Curl 1 chân nếu máy bận). Bơm máu mặt sau gối và rà soát độ cân bằng lực gân kheo hai bên, nhả chậm 3 giây."
+    },
+    {
+      "id": "dumbbell-split-squat",
+      "name": "Dumbbell Split Squat",
+      "target_sets": 3,
+      "target_reps": "8-10",
+      "target_weight": "4-8",
+      "unit": "kg",
+      "guide_note": "Vì cơ thể đã nặng 93kg nên buổi đầu chỉ cầm tạ nhẹ 4-8kg/tay (hoặc vịn nhẹ 1 tay vào khung máy) để giữ trục gối thẳng tắp 100%. Đứng tại chỗ hạ chậm 3 giây đến góc gối ~90 độ, mỗi chân 8-10 cái."
+    },
+    {
+      "id": "single-leg-press",
+      "name": "Single-Leg Press",
+      "target_sets": 3,
+      "target_reps": "10",
+      "target_weight": "35-50",
+      "unit": "kg",
+      "guide_note": "Đạp máy Leg Press từng chân một (mỗi chân 10 cái). Hạ chậm 3 giây đến góc gối ~90 độ, đối chiếu sức đạp chân từng chấn thương so với chân lành."
+    },
+    {
+      "id": "machine-hip-thrust",
+      "name": "Machine Hip Thrust",
+      "target_sets": 3,
+      "target_reps": "10-12",
+      "target_weight": "50-70",
+      "unit": "kg",
+      "guide_note": "Có thể thay bằng Smith Machine Hip Thrust. Cằm thu nhẹ về ngực, đạp mạnh gót đẩy hông lên ngang song song sàn, siết cứng cơ mông lớn 2 giây ở đỉnh."
+    },
+    {
+      "id": "seated-hip-adduction-machine",
+      "name": "Seated Hip Adduction Machine",
+      "target_sets": 3,
+      "target_reps": "12-15",
+      "target_weight": "35-50",
+      "unit": "kg",
+      "guide_note": "Làm khỏe khối cơ khép đùi trong bọc chắc mặt trong khớp gối & sụn chêm trong. Mở ra từ tốn 3 giây, ép chặt giữ 1 giây."
+    },
+    {
+      "id": "standing-calf-raise",
+      "name": "Standing Calf Raise",
+      "target_sets": 3,
+      "target_reps": "12",
+      "target_weight": "40-60",
+      "unit": "kg",
+      "guide_note": "Hạ gót chậm 3 giây xuống sâu, nhón hết biên độ giữ 1 giây (lúc nghỉ giữa 2 hiệp cuối có thể đứng dựa tường nhấc mũi chân Wall Tibialis Raise 15 cái cho khỏe chày trước)."
+    }
+  ]
+}

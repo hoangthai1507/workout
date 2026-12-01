@@ -1,0 +1,62 @@
+{
+  "id": "2026-12-02-w1-full-lower-a",
+  "date": "2026-12-02",
+  "title": "Tuần 1 • Buổi 1/2 — Tổng Hợp Chân 2 Bên & Khóa Khớp",
+  "coach_note": "Tuần mở màn 2 buổi (Đánh thức toàn bộ nhóm cơ sau 2 tháng nghỉ): Đạp xe nhẹ 4 phút đầu buổi + 1-2 hiệp làm nóng 50% tạ ở bài đầu. Chọn mức tạ vừa sức (còn dư 2-3 cái dự trữ - RIR 2-3) để cơ quen tải êm ái!",
+  "exercises": [
+    {
+      "id": "seated-leg-curl",
+      "name": "Seated Leg Curl",
+      "target_sets": 3,
+      "target_reps": "10-12",
+      "target_weight": "30-40",
+      "unit": "kg",
+      "guide_note": "Mở màn bằng đùi sau để bơm máu làm êm mặt sau gối và kích hoạt cơ giữ mâm chày cho ACL trước khi đạp nặng. Móc hết biên độ giữ 1 giây, nhả chậm 3 giây."
+    },
+    {
+      "id": "45-degree-leg-press",
+      "name": "45-Degree Leg Press",
+      "target_sets": 3,
+      "target_reps": "10-12",
+      "target_weight": "80-100",
+      "unit": "kg",
+      "guide_note": "Tổng kg bánh tạ lắp vào máy. Chân rộng bằng vai, lưng-mông dán chặt ghế. Hạ chậm 3 giây dừng ở góc gối ~85-90 độ (bảo vệ sụn chêm trong), gối thẳng hướng mũi chân, đẩy lên không khóa cứng gối."
+    },
+    {
+      "id": "dumbbell-romanian-deadlift",
+      "name": "Dumbbell Romanian Deadlift",
+      "target_sets": 3,
+      "target_reps": "10",
+      "target_weight": "16-22",
+      "unit": "kg",
+      "guide_note": "Số kg mỗi tay cầm 1 tạ đơn. Mở nhẹ gối cố định ~15 độ, đẩy hông ra sau trượt tạ sát đùi xuống giữa ống đồng trong 3 giây cho căng đùi sau & mông (không gây nén khớp gối), siết mông kéo lên."
+    },
+    {
+      "id": "leg-extension",
+      "name": "Leg Extension",
+      "target_sets": 3,
+      "target_reps": "12",
+      "target_weight": "25-35",
+      "unit": "kg",
+      "guide_note": "Đá lên mượt giữ đỉnh 1 giây, hạ chậm 3 giây. Lưu ý cho ACL độ 2: nếu thấy hơi căng sâu trong gối ở đoạn duỗi thẳng hết cỡ thì dừng ở góc chùng nhẹ 35-40 độ; nếu gối êm hoàn toàn thì đi hết biên độ."
+    },
+    {
+      "id": "seated-hip-abduction-machine",
+      "name": "Seated Hip Abduction Machine",
+      "target_sets": 3,
+      "target_reps": "12-15",
+      "target_weight": "35-50",
+      "unit": "kg",
+      "guide_note": "Hơi đổ nhẹ thân trên về trước, mở hai đùi sang ngang giữ 1 giây kích hoạt cơ mông nhỡ (giữ trục đùi-gối thẳng), khép lại chậm 2 giây."
+    },
+    {
+      "id": "seated-calf-raise",
+      "name": "Seated Calf Raise",
+      "target_sets": 3,
+      "target_reps": "12-15",
+      "target_weight": "25-35",
+      "unit": "kg",
+      "guide_note": "Bài chủ lực nuôi cơ dép Soleus hỗ trợ dây chằng ACL. Hạ gót sâu hết cỡ dừng 1 giây, nhón cao siết 1 giây."
+    }
+  ]
+}
