@@ -7,11 +7,11 @@
 2. **Giai đoạn 2 — Duy trì Cơ + Thăng bằng Tĩnh & Động (Tuần 4 Tháng 1 $\rightarrow$ Hết Tháng 2):** Đưa 12–15 phút Thăng bằng 1 chân (nhắm mắt, chuyền/đấm tạ gây nhiễu loạn thay bóng BOSU, *Single-Leg RDL*, vươn 3 hướng, *Step-Down* cầm tạ) lên đầu buổi, sau đó duy trì & tăng tạ các bài cơ cốt lõi.
 3. **Giai đoạn 3 — Cơ Sức mạnh + Thăng bằng + Plyometrics (Từ Tháng 3+):** Khi đối xứng 2 chân đạt **LSI ≥ 85–90%**, mở khóa Plyometrics (phanh *Snap-down*, bật tiếp đất dính sàn, nhảy ngang *Skater Hop*, bước rớt hãm lực *Drop Landing* từ chồng tạ đĩa/ghế phẳng).
 
-## Cấu trúc Tuần Tháng 1 (`07/12/2026` – `01/01/2027`)
-- **Khung chuẩn 3 buổi / tuần (Thứ 2 – Thứ 4 – Thứ 6)** xuyên suốt cả 4 tuần:
-  - **Thứ 2 (Lower A):** Đùi trước, Mông & Bắp chân ngồi (*Soleus* giữ xương chày hỗ trợ ACL).
-  - **Thứ 4 (Lower B):** Đùi sau (*Hamstrings*), Chuỗi sau & Đùi trong (bảo vệ ACL & sụn chêm trong).
-  - **Thứ 6 (Lower C):** Đơn chân 1-1 xóa lệch lực hai bên.
+## Cấu trúc Tuần Tháng 1 (`08/12/2026` – `01/01/2027`)
+- *Lưu ý riêng Tuần 1:* Bắt đầu từ Thứ 3 (`08/12`) nên lịch Tuần 1 giãn đều 48h theo khung **Thứ 3 (`08/12`) – Thứ 5 (`10/12`) – Thứ 7 (`12/12`)**; từ Tuần 2 (`14/12`) trở đi vào khung chuẩn **Thứ 2 – Thứ 4 – Thứ 6**:
+  - **Buổi 1 (Lower A):** Đùi trước, Mông & Bắp chân ngồi (*Soleus* giữ xương chày hỗ trợ ACL).
+  - **Buổi 2 (Lower B):** Đùi sau (*Hamstrings*), Chuỗi sau & Đùi trong (bảo vệ ACL & sụn chêm trong).
+  - **Buổi 3 (Lower C):** Đơn chân 1-1 xóa lệch lực hai bên.
 
 ## Quy tắc Hiệu chỉnh Sau Từng Buổi (`logs/`)
 - Sau mỗi buổi có log từ iPhone, đối chiếu số kg thực tế & `user_note` để cập nhật `target_weight` các buổi chưa tập: máy 2 chân có thể nhích nhanh theo sức người `93kg`, còn bài 1 chân mang thân trọng ưu tiên chuẩn trục gối trước khi tăng tạ cầm tay.
