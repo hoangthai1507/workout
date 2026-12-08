@@ -13,9 +13,9 @@
 - **Phòng tập:** Gym thương mại nhiều máy khối, cáp, tạ đơn & tạ đòn; **không gian hẹp, không có bục nhảy (plyo box), không có bóng thăng bằng (BOSU)**.
 
 ## 2. Tiền sử Chấn thương & Quy tắc An toàn Cố định
-- **Tiền sử:** Đứt bán phần **ACL cấp độ 2** + tổn thương **sụn chêm trong**, điều trị **bảo tồn (không mổ)**. Đã tốt nghiệp 4 tháng VLTL (build cơ $\rightarrow$ thăng bằng $\rightarrow$ plyo/rớt bục), nghỉ 2 tháng nay; hiện **gối vững, không đau/sưng**, chỉ hơi yếu cơ.
+- **Tiền sử (GỐI TRÁI — Tháng 06/2025):** Đứt bán phần **ACL cấp độ 2** + tổn thương **sụn chêm trong ở Chân Trái** (xảy ra ~3.5 tháng sau kỳ đo InBody `02/2025`; tính đến `12/2026` đã **~18 tháng** nên mô sẹo sinh học đã trưởng thành ổn định), điều trị **bảo tồn (không mổ)**. Đã tốt nghiệp 4 tháng VLTL (build cơ $\rightarrow$ thăng bằng $\rightarrow$ plyo/rớt bục), nghỉ 2 tháng nay; hiện **gối trái vững, không đau/sưng**, chỉ hơi yếu cơ.
 - **Quy tắc tại phòng tập:**
   - Đạp xe nhẹ 3–5 phút đầu buổi + 1–2 hiệp khởi động tạ 50% ở bài đầu.
   - Nhịp hạ tạ chậm **3 giây**, gối luôn thẳng hướng mũi chân (không sập vào trong), dừng góc gối **~85°–90°** ở bài đạp/Squat nặng giai đoạn đầu.
-  - Bài 1 chân (**Single-Leg**): **luôn tập chân từng chấn thương trước**, làm được bao nhiêu cái chuẩn thì chân lành tập đúng bấy nhiêu.
-  - Lưu ý hiệu chỉnh tạ: Với nền `SMM 39,3 kg`, lực trên máy 2 chân sẽ lên rất nhanh sau tuần đầu làm quen; riêng bài 1 chân mang `93 kg` thân trọng ưu tiên chuẩn trục gối trước khi tăng tạ cầm tay.
+  - Bài 1 chân (**Single-Leg**): **LUÔN TẬP CHÂN TRÁI TRƯỚC**, Chân Trái làm được bao nhiêu cái chuẩn thì Chân Phải tập đúng bấy nhiêu để xóa sạch chênh lệch sau chấn thương.
+  - Lưu ý hiệu chỉnh tạ: Với nền `SMM 39,3 kg`, lực trên máy 2 chân sẽ lên rất nhanh sau tuần đầu làm quen; riêng bài 1 chân mang `93 kg` thân trọng ưu tiên chuẩn trục gối trái trước khi tăng tạ cầm tay.

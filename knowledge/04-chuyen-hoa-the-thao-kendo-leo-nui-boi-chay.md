@@ -4,10 +4,11 @@
 
 ---
 
-## 1. Kendo (Kiếm Đạo)
-- **Đặc thù tải trọng bất đối xứng:**
-  - Trong thế thủ *Chudan-no-kamae* và pha lao chém, **chân trái** luôn kiễng gót phía sau làm lò xo phóng người (*Fumikiri*) khiến **gân Achilles chân trái** chịu tải kéo đàn hồi lớn gấp bội chân phải.
-  - Ngược lại, **chân phải** dậm mạnh bàn chân trần xuống sàn gỗ (*Fumikomi-ashi*) tạo xung lực phản hồi dội thẳng từ gót/cổ chân lên **sụn chêm trong và khớp gối phải**.
+## 1. Kendo (Kiếm Đạo) — Đối Chiếu Trực Tiếp Với Chấn Thương Gối Trái
+- **Đặc thù tải trọng bất đối xứng lên CHÂN TRÁI (chân từng chấn thương ACL độ 2 + sụn chêm trong):**
+  - Trong thế thủ *Chudan-no-kamae* và pha lao chém, **CHÂN TRÁI luôn đóng vai trò chân trụ phóng ở phía sau** (gối trái hơi chùng nạp lực, gót trái kiễng nhẹ để phát lực đạp bùng nổ *Fumikiri* đẩy toàn bộ `93kg` cơ thể lao tới trước).
+  - *Điểm thuận lợi:* Chân phải (chân lành) ở phía trước gánh cú dậm sàn gỗ (*Fumikomi-ashi*) nên sụn chêm trong của **Gối Trái** tránh được xung lực dậm trực diện lớn nhất!
+  - *Điểm cần gia cố kỹ:* Vì Chân Trái là "bệ phóng lò xo", **cơ dép Soleus + gân Achilles trái + cơ đùi sau & đùi trước Chân Trái** phải cực khỏe để khi đạp phóng nhanh mâm chày trái được khóa chặt, không bị trượt ra trước gây quá tải sợi ACL độ 2.
 - **Bài tập bảo hiểm bắt buộc duy trì:**
   - *Seated Calf Raise + Standing Single-Leg Calf Raise:* Giữ độ cứng vững đồng đều cho gân Achilles cả hai chân.
   - *Wall Tibialis Raise:* Khỏe cơ chày trước để giảm chấn cẳng chân khi dậm sàn gỗ.

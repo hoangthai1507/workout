@@ -2,7 +2,7 @@
   "id": "2026-12-13-w1-lower-c",
   "date": "2026-12-13",
   "title": "Tuần 1 • Buổi 3 — Cơ Đơn Chân 1-1 Xóa Lệch Lực",
-  "coach_note": "Giai đoạn 1 (Đơn chân 1-1 ở mức cân 93kg): Quy ước trên iPhone: Tập xong chân chấn thương + chân lành mới tính là 1 Set (chân chấn thương luôn tập trước và quyết định số cái cho chân lành). Nhập số rep chân chấn thương vào ô, nếu 2 chân chênh sức hãy ghi nhanh vào Ghi chú bài nhé!",
+  "coach_note": "Giai đoạn 1 (Đơn chân 1-1 ở mức cân 93kg): Quy ước trên iPhone: Tập xong CHÂN TRÁI + Chân Phải mới tính là 1 Set (CHÂN TRÁI luôn tập trước và quyết định số cái cho Chân Phải). Nhập số rep CHÂN TRÁI vào ô, nếu 2 chân chênh sức hãy ghi nhanh vào Ghi chú bài nhé!",
   "exercises": [
     {
       "id": "dumbbell-split-squat",
@@ -20,7 +20,7 @@
       "target_reps": "10",
       "target_weight": "35-50",
       "unit": "kg",
-      "guide_note": "Đạp máy Leg Press từng chân một (mỗi chân 10 cái). Hạ chậm 3 giây đến góc gối ~90 độ, ghi chú lại nếu thấy chân chấn thương mỏi sớm hơn chân lành."
+      "guide_note": "Đạp máy Leg Press từng chân một (mỗi chân 10 cái). Hạ chậm 3 giây đến góc gối ~90 độ, ghi chú lại nếu thấy CHÂN TRÁI mỏi sớm hơn Chân Phải."
     },
     {
       "id": "single-leg-seated-leg-curl",
