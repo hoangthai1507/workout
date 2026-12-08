@@ -13,7 +13,7 @@
 - **Phòng tập:** Gym thương mại nhiều máy khối, cáp, tạ đơn & tạ đòn; **không gian hẹp, không có bục nhảy (plyo box), không có bóng thăng bằng (BOSU)**.
 
 ## 2. Tiền sử Chấn thương & Quy tắc An toàn Cố định
-- **Tiền sử (GỐI TRÁI — Tháng 06/2025):** Đứt bán phần **ACL cấp độ 2** + tổn thương **sụn chêm trong ở Chân Trái** (xảy ra ~3.5 tháng sau kỳ đo InBody `02/2025`; tính đến `12/2026` đã **~18 tháng** nên mô sẹo sinh học đã trưởng thành ổn định), điều trị **bảo tồn (không mổ)**. Đã tốt nghiệp 4 tháng VLTL (build cơ $\rightarrow$ thăng bằng $\rightarrow$ plyo/rớt bục), nghỉ 2 tháng nay; hiện **gối trái vững, không đau/sưng**, chỉ hơi yếu cơ.
+- **Tiền sử (GỐI TRÁI — Tháng 06/2025, do đấu Muay Thai):** Đứt bán phần **ACL cấp độ 2** + tổn thương **sụn chêm trong ở Chân Trái** trong tình huống đấu **Muay Thai** (cơ chế chịu tải xoắn trục / lực bẻ ngang *valgus* trên chân trái trụ trước; xảy ra ~3.5 tháng sau kỳ đo InBody `02/2025` và tính đến `12/2026` đã **~18 tháng** nên mô sẹo sinh học đã ổn định), điều trị **bảo tồn (không mổ)**. Đã tốt nghiệp 4 tháng VLTL (build cơ $\rightarrow$ thăng bằng $\rightarrow$ plyo/rớt bục), nghỉ 2 tháng nay; hiện **gối trái vững, không đau/sưng**, chỉ hơi yếu cơ.
 - **Quy tắc tại phòng tập:**
   - Đạp xe nhẹ 3–5 phút đầu buổi + 1–2 hiệp khởi động tạ 50% ở bài đầu.
   - Nhịp hạ tạ chậm **3 giây**, gối luôn thẳng hướng mũi chân (không sập vào trong), dừng góc gối **~85°–90°** ở bài đạp/Squat nặng giai đoạn đầu.

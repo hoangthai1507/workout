@@ -44,7 +44,7 @@
 ---
 
 ## 3. Tiền Sử Chấn Thương Khớp Gối & Điều Kiện Tập Luyện
-- **Bên chân & Thời điểm chấn thương:** **CHÂN TRÁI (Left Knee)** — bị chấn thương vào **Tháng 06/2025** *(tức là 3.5 tháng SAU phiếu đo InBody `28/02/2025` lúc hai chân đang cân bằng `10,51 kg / 10,51 kg`; tính đến `12/2026` đã qua **~18 tháng**, hoàn tất chu kỳ trưởng thành mô sẹo sinh học)*.
+- **Bên chân, Thời điểm & Nguyên nhân chấn thương:** **CHÂN TRÁI (Left Knee)** — bị chấn thương vào **Tháng 06/2025 khi đấu Muay Thai** *(cơ chế điển hình ở chân trái đứng trước làm trụ xoay đá / chịu lực phang trụ hoặc va chạm đổi hướng đột ngột trên sàn đấu gây combo lực xoắn trục xương chày + bẻ ngang valgus; xảy ra 3.5 tháng SAU phiếu đo InBody `28/02/2025` và tính đến `12/2026` đã qua **~18 tháng**, hoàn tất chu kỳ trưởng thành mô sẹo sinh học)*.
 - **Tổn thương:** Đứt bán phần dây chằng chéo trước (**ACL cấp độ 2**) kèm tổn thương **sụn chêm trong (Medial Meniscus) gối trái** — điều trị **bảo tồn (không mổ)**.
 - **Quá trình VLTL cũ:** Đã hoàn thành 4 tháng VLTL (3 buổi/tuần) qua đủ 3 chặng: Build cơ (2–3 tuần) $\rightarrow$ Duy trì cơ + Thăng bằng tĩnh/động $\rightarrow$ Plyometrics, bước từ bục rớt xuống hãm lực (*Drop Landing*) & chạy.
 - **Hiện tại (12/2026):** Nghỉ tập khoảng 2 tháng sau VLTL; **khớp gối trái vững, hoàn toàn không đau/sưng**, chỉ cảm giác cơ chân hơi yếu cần xây lại từ nền cơ bắp và kéo sức mạnh Chân Trái cân bằng 100% với Chân Phải.
