@@ -1,0 +1,62 @@
+{
+  "id": "2026-12-10-w1-full-lower",
+  "date": "2026-12-10",
+  "title": "Tuần 1 (1 Buổi Mở Màn) — Tổng Hợp Toàn Chân & Đo Lệch Chân Trái",
+  "coach_note": "Tuần mở màn 1 buổi duy nhất để đánh thức toàn bộ nhóm cơ chân sau 2 tháng nghỉ: Đạp xe nhẹ 4 phút làm ấm gối trái + 1-2 hiệp khởi động 50% tạ ở bài đầu. Chọn mức tạ vừa sức (còn dư 2-3 cái dự trữ - RIR 2-3), tập xong lưu log để tuần sau vào guồng 3 buổi chuẩn tạ nhé!",
+  "exercises": [
+    {
+      "id": "seated-leg-curl",
+      "name": "Seated Leg Curl",
+      "target_sets": 3,
+      "target_reps": "10-12",
+      "target_weight": "30-40",
+      "unit": "kg",
+      "guide_note": "Mở màn bằng đùi sau để bơm máu làm êm mặt sau gối và kích hoạt cơ giữ mâm chày cho ACL gối trái trước khi đạp nặng. Móc hết biên độ giữ 1 giây, nhả chậm 3 giây."
+    },
+    {
+      "id": "45-degree-leg-press",
+      "name": "45-Degree Leg Press",
+      "target_sets": 3,
+      "target_reps": "10-12",
+      "target_weight": "80-100",
+      "unit": "kg",
+      "guide_note": "Tổng kg bánh tạ lắp vào máy. Chân rộng bằng vai, lưng-mông dán chặt ghế. Hạ chậm 3 giây dừng ở góc gối ~85-90 độ (bảo vệ sụn chêm trong), hai gối thẳng hướng mũi chân, đẩy lên không khóa cứng gối."
+    },
+    {
+      "id": "dumbbell-romanian-deadlift",
+      "name": "Dumbbell Romanian Deadlift",
+      "target_sets": 3,
+      "target_reps": "10",
+      "target_weight": "16-22",
+      "unit": "kg",
+      "guide_note": "Số kg mỗi tay cầm 1 tạ đơn. Mở nhẹ gối cố định ~15 độ, đẩy hông ra sau trượt tạ sát đùi xuống giữa ống đồng trong 3 giây cho căng đùi sau & mông lớn (không gây nén khớp gối), siết mông kéo lên."
+    },
+    {
+      "id": "single-leg-extension",
+      "name": "Single-Leg Extension",
+      "target_sets": 3,
+      "target_reps": "10-12",
+      "target_weight": "12-20",
+      "unit": "kg",
+      "guide_note": "Bài đo độ lệch ngay buổi đầu: Tập từng chân một — LUÔN TẬP CHÂN TRÁI TRƯỚC (Chân Trái đá được bao nhiêu cái chuẩn thì Chân Phải đá đúng bấy nhiêu, xong cả 2 chân tính là 1 Set). Nhớ ghi chú cảm giác chênh lực giữa Chân Trái và Chân Phải! (Lùi về góc 35-40 độ nếu thấy căng đoạn duỗi thẳng)."
+    },
+    {
+      "id": "seated-hip-adduction-machine",
+      "name": "Seated Hip Adduction Machine",
+      "target_sets": 3,
+      "target_reps": "12-15",
+      "target_weight": "35-50",
+      "unit": "kg",
+      "guide_note": "Khóa chắc khối cơ khép đùi trong bọc mặt trong Gối Trái & sụn chêm trong. Mở ra từ tốn 3 giây, ép chặt giữ 1 giây (có thể tập kèm 2 hiệp máy dạng đùi ngoài Hip Abduction nếu hai máy đặt cạnh nhau)."
+    },
+    {
+      "id": "seated-calf-raise",
+      "name": "Seated Calf Raise",
+      "target_sets": 3,
+      "target_reps": "12-15",
+      "target_weight": "25-35",
+      "unit": "kg",
+      "guide_note": "Bài chủ lực nuôi cơ dép Soleus kéo giữ xương chày bảo vệ ACL. Hạ gót sâu hết cỡ dừng 1 giây, nhón cao siết 1 giây."
+    }
+  ]
+}
